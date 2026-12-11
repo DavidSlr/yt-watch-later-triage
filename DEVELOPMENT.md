@@ -166,4 +166,6 @@ The harvester's Docker image is decoupled from the extension's release tags — 
 
 CI then builds `harvester/Dockerfile` and pushes both `ghcr.io/davidslr/wla-transcript-harvester:latest` and `:<version>` to GitHub Container Registry. If you forget step 2, the workflow fails rather than silently overwriting an already-published version tag — version tags are meant to be immutable, only `:latest` floats.
 
+A `pre-push` hook in `.githooks/` catches a forgotten step 2 before the push (it blocks a push to `master` that changes `harvester/` without changing the version). Enable it once per clone with `git config core.hooksPath .githooks`.
+
 No secrets to configure — GHCR auth uses the workflow's own `GITHUB_TOKEN`. The one manual step is on first publish only: the package defaults to private, so flip it to public once under your GitHub profile → **Packages** → `wla-transcript-harvester` → **Package settings**.

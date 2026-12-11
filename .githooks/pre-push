@@ -1,0 +1,26 @@
+#!/bin/sh
+# Blocks a push to master that changes harvester/ without bumping the version in
+# harvester/package.json. CI (harvester-release.yml) would reject it anyway, but
+# only after the push; this catches it before. Enable once per clone:
+#   git config core.hooksPath .githooks
+zero=0000000000000000000000000000000000000000
+
+version_at() {
+  git show "$1:harvester/package.json" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).version)}catch{}})'
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/master" ] || continue
+  [ "$local_sha" = "$zero" ] && continue   # branch deletion
+  [ "$remote_sha" = "$zero" ] && continue  # new remote branch, nothing to compare
+  git cat-file -e "$remote_sha^{commit}" 2>/dev/null || continue
+  [ -n "$(git diff --name-only "$remote_sha" "$local_sha" -- harvester/ ':!harvester/node_modules')" ] || continue
+  old=$(version_at "$remote_sha")
+  new=$(version_at "$local_sha")
+  if [ -n "$new" ] && [ "$old" = "$new" ]; then
+    echo "pre-push: harvester/ changed but its version is still $new." >&2
+    echo "Bump \"version\" in harvester/package.json first (CI refuses to overwrite a published tag)." >&2
+    exit 1
+  fi
+done
+exit 0
