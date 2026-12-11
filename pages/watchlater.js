@@ -735,6 +735,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   queuePrev.addEventListener("click", () => scrollQueue(-1));
   queueNext.addEventListener("click", () => scrollQueue(1));
 
+  // Mouse wheel scrolls the queue sideways. Leave alone: trackpad/shift-wheel
+  // (already horizontal), ctrl-wheel (zoom), and the ends of the list so the
+  // wheel isn't swallowed when there's nothing left to scroll that way.
+  queueScroll.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const max = queueScroll.scrollWidth - queueScroll.clientWidth;
+    if (max <= 0) return;
+    const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * queueScroll.clientWidth : e.deltaY;
+    const atStart = queueScroll.scrollLeft <= 0 && px < 0;
+    const atEnd = queueScroll.scrollLeft >= max - 1 && px > 0;
+    if (atStart || atEnd) return;
+    e.preventDefault();
+    queueScroll.scrollLeft += px;
+  }, { passive: false });
+
   const queueSection = document.getElementById("queue-section");
   const queueCollapseToggle = document.getElementById("queue-collapse-toggle");
   if (localStorage.getItem("queue-collapsed") === "true") {
