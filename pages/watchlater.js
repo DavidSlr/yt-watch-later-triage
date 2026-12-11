@@ -251,10 +251,10 @@ async function ensureAnalysis(videoId, force = false) {
 
       (async () => {
         // Check transcript cache first — "ok" and "none" are stable, never re-fetch.
-        // "ok" entries without a `language` key predate original-language track
-        // selection and may hold a dubbed track, so fetch those again.
+        // "ok" entries from an older track-selection version may hold a dubbed
+        // track, so fetch those again.
         const cached = await getCachedTranscript(videoId);
-        const stale = cached?.status === "ok" && !("language" in cached);
+        const stale = cached?.status === "ok" && cached.pick !== TRANSCRIPT_PICK_VERSION;
         if (cached && !stale && (cached.status === "ok" || cached.status === "none")) {
           transcript = cached.transcript;
           transcriptLang = cached.language ?? null;
@@ -323,7 +323,10 @@ async function setCachedDebugInfo(videoId, info) {
 }
 
 // ── Transcript cache (storage.local, persistent) ─────────────────────────────
-// Keyed by `transcript:${videoId}`. Stores { transcript, language, status, fetchedAt }.
+// Keyed by `transcript:${videoId}`. Stores { transcript, language, status, pick, fetchedAt }.
+// Bump TRANSCRIPT_PICK_VERSION whenever the harvester's track selection changes in a way
+// that makes previously cached "ok" transcripts wrong (e.g. a dubbed track was chosen).
+const TRANSCRIPT_PICK_VERSION = 2;
 // "ok" and "none" are stable facts → always reuse. "offline" is transient →
 // never cache so the harvester is retried once it's back up.
 async function getCachedTranscript(videoId) {
@@ -335,7 +338,7 @@ async function getCachedTranscript(videoId) {
 async function setCachedTranscript(videoId, { transcript, language, status }) {
   if (status === "offline") return; // don't persist transient failures
   await browser.storage.local.set({
-    [`transcript:${videoId}`]: { transcript, language, status, fetchedAt: Date.now() },
+    [`transcript:${videoId}`]: { transcript, language, status, pick: TRANSCRIPT_PICK_VERSION, fetchedAt: Date.now() },
   });
 }
 

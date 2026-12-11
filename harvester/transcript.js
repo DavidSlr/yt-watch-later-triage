@@ -67,15 +67,29 @@ async function doFetch(videoId) {
 
 // Pick the track in the language spoken in the video. YouTube's auto-generated
 // (ASR) track is transcribed from the audio, so its language is the spoken one.
-// Videos with AI-dubbed audio get an extra ASR track per dub, listed first for
-// that locale; those carry a `variant` URL param (e.g. "timing-optimized")
-// while the original-audio track doesn't, so prefer ASR tracks without one.
-// Prefer a manually-created track in that language, then the ASR track itself.
-// Without an ASR track, fall back to the old en/de preference among manual tracks.
+// Videos with AI-dubbed audio get an extra ASR track per dub. Those carry a
+// `variant` URL param "timing-optimized"; the original-audio track either has
+// no variant at all or a different one (seen: "unified"). So the original is
+// the ASR track without a variant, else the one whose variant isn't the dub
+// marker. If several ASR tracks remain indistinguishable, we can't tell which is
+// the original, so don't guess (the list is alphabetical, i.e. arbitrary): fall
+// through to the en/de preference instead.
+// Prefer a manually-created track in the original language, then the ASR track.
+const DUB_VARIANT = "timing-optimized";
 const FALLBACK_LANGUAGES = ["en", "de", "en-US", "en-GB"];
+const variantOf = (t) => new URL(t.url).searchParams.get("variant");
+function findOriginalAsr(generated) {
+  if (generated.length <= 1) return generated[0] ?? null;
+  const plain = generated.filter(t => variantOf(t) === null);
+  if (plain.length === 1) return plain[0];
+  if (plain.length === 0) {
+    const nonDub = generated.filter(t => variantOf(t) !== DUB_VARIANT);
+    if (nonDub.length === 1) return nonDub[0];
+  }
+  return null;
+}
 function pickTrack(tracks) {
-  const generated = tracks.filter(t => t.isGenerated);
-  const asr = generated.find(t => !new URL(t.url).searchParams.has("variant")) ?? generated[0];
+  const asr = findOriginalAsr(tracks.filter(t => t.isGenerated));
   if (asr) {
     const base = (code) => code.split("-")[0];
     return tracks.find(t => !t.isGenerated && base(t.languageCode) === base(asr.languageCode)) ?? asr;
