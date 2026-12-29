@@ -1,7 +1,7 @@
 // demo.js — static, canned-data version of the real extension UI.
 // No browser.* extension APIs and no live network calls except fetching
 // this page's own videos-data.json and the YouTube embed itself. Rendering
-// logic here intentionally mirrors renderAnalysis() etc. in pages/watchlater.js
+// logic here intentionally mirrors renderAnalysis() etc. in pages/analysis.js
 // so the demo looks and behaves like the real thing — trimmed of the parts
 // that only make sense with a live extension (loading/error states, remove/
 // keep actions, AI settings, transcript inspection).
@@ -41,7 +41,7 @@ function embedSrc(videoId, startSeconds) {
   return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 }
 
-// ── Rendering (mirrors renderAnalysis() in pages/watchlater.js) ────────────────
+// ── Rendering (mirrors renderAnalysis() in pages/analysis.js) ─────────────────
 function renderAnalysis(data) {
   const summaryParts = data.summary
     .split(/\n+/)

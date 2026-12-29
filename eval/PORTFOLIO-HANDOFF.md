@@ -98,4 +98,4 @@ In the code now:
 - Prompt: no repetition between sections, concrete wording, clear rule for click-bait answers, no sponsor segments, flexible number of takeaways.
 - "Worth watching" now comes with a reason of a few words.
 
-Not done yet: the new interface parts have not been tried in Firefox.
+The new interface parts were tried by hand in Firefox and work.

@@ -31,6 +31,12 @@
       "run_at": "document_idle"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pages/flyout.html"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ],
   "action": {
     "default_title": "YT Watch Later Triage",
     "default_icon": {

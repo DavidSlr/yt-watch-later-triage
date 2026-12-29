@@ -4,7 +4,7 @@
 // Build number reported to the background on cs_ping. Bump this whenever
 // content.js changes in a way that the proxy tab must pick up, so the
 // background reloads any tab running stale code instead of using it.
-const WLA_CS_VERSION = 12;
+const WLA_CS_VERSION = 13;
 
 browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type === "cs_ping") {
@@ -34,8 +34,134 @@ browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       });
     return true;
   }
-
+  if (message.type === "cs_toggle_flyout") {
+    toggleFlyout();
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (message.type === "cs_close_flyout") {
+    hideFlyout();
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (message.type === "cs_seek") {
+    seekPagePlayer(message.seconds);
+    sendResponse({ ok: true });
+    return false;
+  }
+  if (message.type === "cs_fetch_video_info") {
+    getVideoInfo(message.videoId)
+      .then(video => sendResponse({ ok: true, video }))
+      .catch(err => sendResponse({ ok: false, error: err.message }));
+    return true;
+  }
 });
+
+// ---------------------------------------------------------------------------
+// Flyout — pages/flyout.html in an iframe over the video page
+// ---------------------------------------------------------------------------
+const FLYOUT_HOST_ID = "wla-flyout-host";
+let flyout = null; // { host, videoId }
+
+// Left behind if the extension was reloaded while a flyout was open
+document.getElementById(FLYOUT_HOST_ID)?.remove();
+
+// Keep in step with isYouTubeVideoUrl() in background.js
+function currentVideoIdFromUrl() {
+  if (location.pathname === "/watch") return new URLSearchParams(location.search).get("v");
+  return location.pathname.match(/^\/(?:shorts|live)\/([\w-]+)/)?.[1] ?? null;
+}
+
+function toggleFlyout() {
+  const videoId = currentVideoIdFromUrl();
+  if (!videoId) return;
+  if (flyout && flyout.videoId === videoId) {
+    flyout.host.hidden = !flyout.host.hidden;
+    return;
+  }
+  removeFlyout();
+
+  const host = document.createElement("div");
+  host.id = FLYOUT_HOST_ID;
+  // Closed shadow root: keeps YouTube's styles out and the iframe out of its reach
+  const root = host.attachShadow({ mode: "closed" });
+  const style = document.createElement("style");
+  style.textContent = `
+    :host { all: initial; position: fixed; top: 56px; right: 0; bottom: 0; z-index: 2100;
+            width: min(420px, 100vw); box-shadow: -4px 0 24px rgba(0, 0, 0, .4); animation: in .18s ease-out; }
+    :host([hidden]) { display: none; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #0f0f0f; }
+    @keyframes in { from { transform: translateX(100%); } }
+    @media (prefers-reduced-motion: reduce) { :host { animation: none; } }
+  `;
+  const iframe = document.createElement("iframe");
+  iframe.title = "Video analysis";
+  iframe.src = browser.runtime.getURL(`pages/flyout.html?v=${encodeURIComponent(videoId)}`);
+  root.append(style, iframe);
+  document.documentElement.append(host);
+  flyout = { host, videoId };
+}
+
+// Closing only hides it: a running analysis finishes, and reopening is instant
+function hideFlyout() {
+  if (flyout) flyout.host.hidden = true;
+}
+
+function removeFlyout() {
+  flyout?.host.remove();
+  flyout = null;
+}
+
+// YouTube switches videos without loading a new page. Remove the flyout then,
+// rather than starting a paid analysis for every video that autoplays.
+document.addEventListener("yt-navigate-finish", () => {
+  if (flyout && flyout.videoId !== currentVideoIdFromUrl()) removeFlyout();
+});
+
+// The player element differs between normal videos and Shorts. wrappedJSObject
+// gives access to the methods YouTube's own script added to it.
+function pagePlayer() {
+  const id = location.pathname.startsWith("/shorts/") ? "shorts-player" : "movie_player";
+  return document.getElementById(id)?.wrappedJSObject ?? null;
+}
+
+function seekPagePlayer(seconds) {
+  const player = pagePlayer();
+  player?.seekTo?.(seconds, true);
+  player?.playVideo?.();
+}
+
+// Same fields as parseVideoItem(), for the video on this page. The player knows
+// them already; if it isn't ready, read them from the video's page.
+async function getVideoInfo(videoId) {
+  let data = null;
+  try { data = pagePlayer()?.getPlayerResponse?.(); } catch (_) {}
+  if (data?.videoDetails?.videoId !== videoId) {
+    const resp = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`, { credentials: "include" });
+    if (!resp.ok) throw new Error(`YouTube returned HTTP ${resp.status}`);
+    const match = (await resp.text()).match(/var ytInitialPlayerResponse\s*=\s*(\{[\s\S]+?\});\s*(?:var |<\/script>)/);
+    if (!match) throw new Error("YouTube page structure may have changed");
+    data = JSON.parse(match[1]);
+  }
+  const d = data.videoDetails;
+  if (!d) throw new Error("YouTube returned no details for this video");
+  return {
+    videoId,
+    title: String(d.title ?? ""),
+    channel: String(d.author ?? ""),
+    duration: formatDuration(Number(d.lengthSeconds)),
+    uploadDate: String(data.microformat?.playerMicroformatRenderer?.publishDate ?? "").slice(0, 10),
+    description: String(d.shortDescription ?? "").slice(0, 500),
+  };
+}
+
+// 754 → "12:34"; live streams report 0 → ""
+function formatDuration(sec) {
+  if (!sec) return "";
+  const pad = n => String(n).padStart(2, "0");
+  const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60;
+  return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+}
 
 // ---------------------------------------------------------------------------
 // Fetch Watch Later playlist — first page

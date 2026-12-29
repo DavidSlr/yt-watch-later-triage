@@ -5,7 +5,7 @@
 // Must match WLA_CS_VERSION in content.js. The background only proxies through
 // a tab whose content script reports this version, reloading any stale tab —
 // so it never silently uses a tab running outdated code.
-const WLA_EXPECTED_CS_VERSION = 12;
+const WLA_EXPECTED_CS_VERSION = 13;
 
 // URL for the local Playwright transcript microservice. Configurable via AI
 // settings; callers read this from storage, but we expose the default here.
@@ -60,25 +60,77 @@ try {
   console.error("[WLA background] webRequest listener:", err);
 }
 
-// Open the Watch Later tab when the toolbar icon is clicked.
-browser.action.onClicked.addListener(async () => {
-  const tabUrl = browser.runtime.getURL("pages/watchlater.html");
-  const existing = await browser.tabs.query({ url: tabUrl });
-  if (existing.length > 0) {
-    browser.tabs.update(existing[0].id, { active: true });
-    browser.windows.update(existing[0].windowId, { focused: true });
-  } else {
-    browser.tabs.create({ url: tabUrl });
+// Toolbar icon: on a YouTube video page, toggle the flyout that analyses this
+// video. Anywhere else, open the Watch Later tab.
+browser.action.onClicked.addListener(async (tab) => {
+  if (!isYouTubeVideoUrl(tab?.url)) return openWatchLater();
+  try {
+    await ensureContentScript(tab.id);
+    await sendToTab(tab.id, { type: "cs_toggle_flyout" });
+  } catch (err) {
+    debugState.errors.push(`flyout failed to open: ${err.message}`);
+    console.error("[WLA background] flyout:", err);
+    openWatchLater();
   }
 });
+
+// Keep in step with currentVideoIdFromUrl() in content.js
+function isYouTubeVideoUrl(url) {
+  try {
+    const { hostname, pathname, searchParams } = new URL(url);
+    if (hostname !== "www.youtube.com") return false;
+    return (pathname === "/watch" && searchParams.has("v")) || /^\/(shorts|live)\/[\w-]+/.test(pathname);
+  } catch (_) {
+    return false;
+  }
+}
+
+async function openWatchLater({ settings = false } = {}) {
+  const pageUrl = browser.runtime.getURL("pages/watchlater.html");
+  const existing = await browser.tabs.query({ url: pageUrl });
+  if (existing.length > 0) {
+    // Changing only the hash doesn't reload the page
+    await browser.tabs.update(existing[0].id, { active: true, ...(settings && { url: `${pageUrl}#settings` }) });
+    await browser.windows.update(existing[0].windowId, { focused: true });
+  } else {
+    await browser.tabs.create({ url: settings ? `${pageUrl}#settings` : pageUrl });
+  }
+}
+
+// The user is looking at this tab, so only reload it if it has finished loading
+// and still runs no (or outdated) content script.
+async function ensureContentScript(tabId) {
+  if (await tabHasCurrentCS(tabId)) return;
+  if ((await browser.tabs.get(tabId)).status === "complete") await browser.tabs.reload(tabId);
+  for (let i = 0; i < 40; i++) {
+    await delay(250);
+    if (await tabHasCurrentCS(tabId)) return;
+  }
+  throw new Error("The YouTube page did not respond");
+}
 
 // ---------------------------------------------------------------------------
 // Message handler — proxy to YouTube tab content script
 // ---------------------------------------------------------------------------
-browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "get_debug") {
     sendResponse({ ok: true, debug: debugState });
     return false;
+  }
+
+  if (message.type === "open_watch_later") {
+    openWatchLater({ settings: message.settings })
+      .then(() => sendResponse({ ok: true }))
+      .catch(err => sendResponse({ ok: false, error: err.message }));
+    return true;
+  }
+
+  // From the flyout to the content script of the YouTube page it sits in
+  if (message.type === "to_page") {
+    sendToTab(sender.tab.id, message.message)
+      .then(r => sendResponse(r))
+      .catch(err => sendResponse({ ok: false, error: err.message }));
+    return true;
   }
 
   if (message.type === "fetch_wl") {
@@ -92,7 +144,9 @@ browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 
   if (message.type === "fetch_comments") {
-    proxyViaYouTubeTab({ type: "cs_fetch_comments", videoId: message.videoId, limit: message.limit })
+    const request = { type: "cs_fetch_comments", videoId: message.videoId, limit: message.limit };
+    // The flyout already sits in a YouTube tab: use that one
+    (isYouTubeVideoUrl(sender.tab?.url) ? sendToTab(sender.tab.id, request) : proxyViaYouTubeTab(request))
       .then(r => sendResponse(r))
       .catch(err => {
         console.error("[WLA background] fetch_comments:", err);

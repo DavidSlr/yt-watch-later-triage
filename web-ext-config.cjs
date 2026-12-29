@@ -8,6 +8,8 @@ module.exports = {
     'stories/**',
     '.storybook/**',
     'harvester/**',
+    'eval/**',
+    'demo/**',
     'screenshots/**',
     'wireframes/**',
     'storybook-static/**',

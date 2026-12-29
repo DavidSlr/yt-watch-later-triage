@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video analysis</title>
+  <link rel="stylesheet" href="watchlater.css" />
+  <link rel="stylesheet" href="flyout.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Video analysis</h1>
+    <div class="header-right">
+      <wla-button id="open-list" variant="secondary" size="sm" title="Open your Watch Later list">Watch Later</wla-button>
+      <wla-button id="open-settings" variant="secondary" size="sm" icon="settings" icon-only label="AI settings" title="AI settings"></wla-button>
+      <wla-button id="close-flyout" variant="secondary" size="sm" icon="close" icon-only label="Close" title="Close (Esc)"></wla-button>
+    </div>
+  </header>
+
+  <!-- One status line for all sections: "Generated … ago", Refresh, errors -->
+  <div class="ai-status" role="status"></div>
+
+  <wla-accordion-group class="acc-group" hidden>
+    <wla-accordion title="Summary" open>
+      <div class="ai-content" data-section="summary"></div>
+    </wla-accordion>
+    <wla-accordion title="Key Takeaways" open>
+      <div class="ai-content" data-section="takeaways"></div>
+    </wla-accordion>
+    <wla-accordion title="Comment Sentiment" open>
+      <div class="ai-content" data-section="sentiment"></div>
+    </wla-accordion>
+  </wla-accordion-group>
+
+  <div id="ai-loading" class="ai-loading">
+    <wla-analyzing></wla-analyzing>
+  </div>
+
+  <script type="module" src="components.bundle.js"></script>
+  <script src="prompts.js"></script>
+  <script src="ai.js"></script>
+  <script src="analysis.js"></script>
+  <script src="flyout.js"></script>
+</body>
+</html>

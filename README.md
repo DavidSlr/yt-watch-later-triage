@@ -72,6 +72,8 @@ Without an AI provider set up, you can still browse your Watch Later list — yo
 4. The sidebar shows video info, action buttons (Remove & Next / Keep / Open), and — if AI is configured — Summary, Key Takeaways, Comment Sentiment, and Contextual Tags
 5. Click **Refresh** in the queue bar to reload the list
 
+**On a YouTube video page** (including Shorts), the icon opens a flyout over the page instead, with the summary, key takeaways and comment sentiment for the video you're looking at. The video doesn't have to be in your Watch Later list. Click a timestamp to jump there; click the icon again, the ✕ or press Esc in the flyout to close it. The flyout's **Watch Later** button opens your list. It closes when you move on to another video, so nothing is analyzed unless you ask for it.
+
 ---
 
 ## How it works
@@ -107,7 +109,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for local setup, the build/release process,
 | `http://localhost:47823/*` (host) | Talk to the local transcript harvester, if running |
 | `http://*/*`, `https://*/*` (optional host) | Not granted at install. Requested at runtime, for one host only, when you set a harvester URL that isn't localhost |
 | `cookies` | Read the `SAPISID` cookie to authenticate InnerTube requests |
-| `tabs` | Open the Watch Later tab when the toolbar icon is clicked |
+| `tabs` | Open the Watch Later tab, or the flyout on a video page, when the toolbar icon is clicked |
 | `webRequest`, `webRequestBlocking` | Fix the video embed's `Referer` header (works around YouTube embed error 152/153) |
 | `storage` | Store AI settings and a per-video analysis cache locally |
 
@@ -130,8 +132,10 @@ yt-watch-later-triage/
 ├── background.js              Playlist fetch, remove API, embed Referer fix
 ├── content.js                 Runs in a YouTube tab; all InnerTube API calls
 │
-├── pages/                     The extension's tab UI
+├── pages/                     The extension's UI
 │   ├── watchlater.html/js/css   Player, sidebar, queue
+│   ├── flyout.html/js/css       Flyout on YouTube video pages
+│   ├── analysis.js              Runs, caches and renders an analysis (tab and flyout)
 │   ├── ai.js                    AI providers (Gemini, Claude, OpenRouter)
 │   ├── prompts.js                AI prompt templates
 │   ├── components.js            Imports the wla-* components (bundle entry point)
