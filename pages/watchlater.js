@@ -569,6 +569,12 @@ function renderAnalysis(data, transcriptStatus, transcriptCut = null) {
 }
 
 // ── AI settings UI ────────────────────────────────────────────────────────────
+const KEY_HINTS = {
+  gemini: `Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> — no credit card needed (~250 requests/day).`,
+  claude: `Get a key at <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> — pay as you go (Haiku 5.5 ≈ $0.002 per video).`,
+  openrouter: `Get a key at <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai</a> — pay as you go (Mistral 5 Flash ≈ $0.001–0.003 per video). Mistral models only, served by Mistral with zero data retention.`,
+};
+
 async function initAiUi() {
   const modal          = document.getElementById("settings-modal");
   const keyInput       = document.getElementById("ai-key");
@@ -578,10 +584,8 @@ async function initAiUi() {
   const testResult     = document.getElementById("ai-test-result");
 
   // In-memory per-provider state so switching radio doesn't lose typed values
-  const perProvider = {
-    gemini: { apiKey: "", model: "" },
-    claude:  { apiKey: "", model: "" },
-  };
+  const perProvider = {};
+  for (const id of Object.keys(WLA_AI.PROVIDERS)) perProvider[id] = { apiKey: "", model: "" };
   let activeProvider = "gemini";
 
   function flushForm() {
@@ -596,18 +600,16 @@ async function initAiUi() {
   }
 
   function updateProviderUi(provider) {
-    document.getElementById("provider-config-label").textContent =
-      provider === "gemini" ? "Google Gemini" : "Anthropic Claude";
-    modelInput.placeholder = WLA_AI.DEFAULTS[provider].model;
-    document.getElementById("ai-key-hint").innerHTML = provider === "gemini"
-      ? `Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> — no credit card needed (~250 requests/day).`
-      : `Get a key at <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a> — pay as you go (Haiku ≈ $0.001–0.01 per video).`;
+    const { label, model, models } = WLA_AI.PROVIDERS[provider];
+    document.getElementById("provider-config-label").textContent = label;
+    modelInput.placeholder = model;
+    modelInput.suggestions = models;
+    document.getElementById("ai-key-hint").innerHTML = KEY_HINTS[provider];
   }
 
   async function openModal() {
     const all = await WLA_AI.getAllProviderSettings();
-    perProvider.gemini = { apiKey: all.gemini.apiKey, model: all.gemini.model };
-    perProvider.claude  = { apiKey: all.claude.apiKey,  model: all.claude.model  };
+    for (const id of Object.keys(perProvider)) perProvider[id] = all[id];
     activeProvider = all.provider;
     document.querySelectorAll('wla-radio-card[name="ai-provider"]').forEach(card => {
       card.checked = card.value === activeProvider;
@@ -626,8 +628,7 @@ async function initAiUi() {
     flushForm();
     return {
       provider: activeProvider,
-      gemini: { ...perProvider.gemini },
-      claude: { ...perProvider.claude },
+      ...structuredClone(perProvider),
       harvesterUrl: harvesterInput.value.trim() || "http://localhost:47823",
       outputLanguage: languageSelect.value,
     };

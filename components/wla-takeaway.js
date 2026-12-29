@@ -5,7 +5,9 @@ import './wla-chip.js';
  * Single takeaway row: optional timestamp chip → body text → inline tag.
  * @attr {number}  ts    - seek position in seconds (omit to hide the chip)
  * @attr {string}  point - the takeaway text
- * @attr {string}  label - 'worth watching' shows the amber tag; anything else is suppressed
+ * @attr {string}  label - 'visual' or 'in depth' shows the amber "worth watching" tag (so does
+ *                          'worth watching' from older cached analyses); anything else is suppressed
+ * @attr {string}  why   - a few words after the tag on what watching adds
  * @fires wla-seek        - { detail: { seconds } }
  */
 export class WlaTakeaway extends LitElement {
@@ -13,6 +15,7 @@ export class WlaTakeaway extends LitElement {
     ts:    { type: Number },
     point: { type: String },
     label: { type: String },
+    why:   { type: String },
   };
 
   constructor() {
@@ -20,6 +23,7 @@ export class WlaTakeaway extends LitElement {
     this.ts    = null;
     this.point = '';
     this.label = '';
+    this.why   = '';
   }
 
   static styles = css`
@@ -98,6 +102,7 @@ export class WlaTakeaway extends LitElement {
 
     /* Worth watching chip — sits inline after the body text */
     wla-chip { vertical-align: middle; margin-left: 4px; }
+    .why { margin-left: 4px; color: var(--color-text-muted, #a0a0a0); }
   `;
 
   _fmt(sec) {
@@ -138,8 +143,9 @@ export class WlaTakeaway extends LitElement {
         <span class="ts-time">${this._fmt(this.ts)}</span>
       </span>` : '';
 
-    const tag = this.label === 'worth watching' ? html`
-      <wla-chip state="warning" value="worth watching" part="tag"></wla-chip>` : '';
+    const tag = ['visual', 'in depth', 'worth watching'].includes(this.label) ? html`
+      <wla-chip state="warning" value="worth watching" part="tag"></wla-chip>${this.why
+        ? html`<span class="why" part="why">${this.why}</span>` : ''}` : '';
 
     return html`
       <div

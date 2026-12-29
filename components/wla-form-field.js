@@ -1,4 +1,4 @@
-import { LitElement, html, css } from 'lit';
+import { LitElement, html, css, nothing } from 'lit';
 
 /**
  * Labeled form input. Password type gets a built-in show/hide toggle.
@@ -8,6 +8,7 @@ import { LitElement, html, css } from 'lit';
  * @attr {string} placeholder
  * @attr {string} value
  * @attr {string} state       - default | readonly | disabled
+ * @prop {string[]} suggestions - offered as a dropdown while typing; any other text is allowed
  * @fires wla-change - { value }
  */
 export class WlaFormField extends LitElement {
@@ -18,6 +19,7 @@ export class WlaFormField extends LitElement {
     placeholder: { type: String },
     value:       { type: String },
     state:       { type: String, reflect: true },
+    suggestions: { attribute: false },
     _show:       { state: true },
   };
 
@@ -29,6 +31,7 @@ export class WlaFormField extends LitElement {
     this.placeholder = '';
     this.value = '';
     this.state = 'default';
+    this.suggestions = [];
     this._show = false;
   }
 
@@ -170,7 +173,11 @@ export class WlaFormField extends LitElement {
           ?readonly=${isReadonly}
           @input=${this._onChange}
           autocomplete="off"
+          list=${this.suggestions.length ? 'suggestions' : nothing}
         />
+        ${this.suggestions.length ? html`
+          <datalist id="suggestions">${this.suggestions.map(s => html`<option value=${s}></option>`)}</datalist>
+        ` : ''}
         ${isPassword ? html`
           <button
             class="toggle"

@@ -35,7 +35,7 @@ export const VerticalStack = {
   render: () => html`
     <div style="width:360px;display:flex;flex-direction:column;gap:8px">
       <wla-radio-card name="provider-v" value="gemini" label="Google Gemini"    sublabel="Free tier · ~250 req/day"          checked></wla-radio-card>
-      <wla-radio-card name="provider-v" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.001–0.01/video"></wla-radio-card>
+      <wla-radio-card name="provider-v" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.002/video"></wla-radio-card>
       <wla-radio-card name="provider-v" value="openai" label="OpenAI"           sublabel="Paid · GPT-4o mini available"></wla-radio-card>
     </div>
   `,
@@ -45,7 +45,7 @@ export const HorizontalStack = {
   render: () => html`
     <div style="display:flex;gap:8px;width:480px">
       <wla-radio-card name="provider-h" value="gemini" label="Google Gemini"    sublabel="Free tier · ~250 req/day"      checked></wla-radio-card>
-      <wla-radio-card name="provider-h" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.001/video"></wla-radio-card>
+      <wla-radio-card name="provider-h" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.002/video"></wla-radio-card>
       <wla-radio-card name="provider-h" value="openai" label="OpenAI"           sublabel="Paid · GPT-4o mini"></wla-radio-card>
     </div>
   `,

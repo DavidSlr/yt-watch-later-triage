@@ -38,7 +38,8 @@
     <!-- Provider radio cards -->
     <div class="provider-radios">
       <wla-radio-card name="ai-provider" value="gemini" label="Google Gemini" sublabel="Free tier · ~250 req/day" checked></wla-radio-card>
-      <wla-radio-card name="ai-provider" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.001–0.01/video"></wla-radio-card>
+      <wla-radio-card name="ai-provider" value="claude" label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.002/video"></wla-radio-card>
+      <wla-radio-card name="ai-provider" value="openrouter" label="Mistral" sublabel="Paid · via OpenRouter"></wla-radio-card>
     </div>
 
     <!-- Provider-specific config -->
@@ -49,6 +50,7 @@
         Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> — no credit card needed (~250 requests/day).
       </p>
       <wla-form-field id="ai-model" label="Model" type="text" placeholder="gemini-2.5-flash"></wla-form-field>
+      <p class="form-hint">Leave empty for the default, pick a suggestion, or type any model ID from this provider.</p>
     </fieldset>
 
     <div id="ai-test-result" class="form-test-result" hidden></div>

@@ -1,0 +1,49 @@
+{
+ "note": "Small checks of the prompt changes made after the benchmark. Counts and shares only; raw outputs stay in eval/data/.",
+ "repetition": {
+  "what": "share of the summary's content words that come back in the takeaways, same videos",
+  "date": "2026-12-23",
+  "models": {
+   "claude-haiku-5.5-or-low": {
+    "videos": 47,
+    "before": 0.41,
+    "after": 0.26
+   },
+   "mistral-5-flash": {
+    "videos": 50,
+    "before": 0.39,
+    "after": 0.21
+   },
+   "gemini-2.5-flash": {
+    "videos": 42,
+    "before": 0.37,
+    "after": 0.23
+   }
+  }
+ },
+ "fiveVideos": {
+  "what": "5 videos x 3 models; the prompt was adjusted and rechecked on the same videos",
+  "date": "2026-12-25",
+  "clickbaitGivenWhenNeeded": {
+   "before": "7/12",
+   "after": "11/12"
+  },
+  "markedWorthWatching": {
+   "before": "39/72",
+   "after": "19/77"
+  }
+ },
+ "label": {
+  "what": "20 videos, Haiku 5.5; two referee models rate each point without seeing its label",
+  "date": "2026-12-26",
+  "bothRefereesAgree": {
+   "before": "11/25",
+   "after": "10/23"
+  },
+  "atLeastOneAgrees": {
+   "before": "18/25",
+   "after": "16/23"
+  },
+  "pointsPerVideo": "3 to 10, never over the limit"
+ }
+}

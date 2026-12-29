@@ -88,15 +88,37 @@ The `playlistEditEndpoint` is embedded in each video's `playlistVideoRenderer` (
 
 `pages/ai.js` calls the configured provider's API **directly** from the extension's own tab page — no background script or content script involved, since these endpoints don't need YouTube's session cookies. The full flow, driven by `ensureAnalysis()` in `pages/watchlater.js`:
 
-1. Check the analysis cache (`analysis:<videoId>` in `browser.storage.local`, bounded to 200 entries via an `analysisIndex` that evicts the oldest entry on overflow). If cached, render it and stop.
+1. Check the analysis cache (`analysis:<videoId>` in `browser.storage.local`, bounded to 200 entries via an `analysisIndex` that evicts the oldest entry on overflow). If cached in the current summary language, render it and stop.
 2. Fetch comments and transcript **in parallel** (`Promise.allSettled`) — both are best-effort; either can fail without blocking the other. See "3. Transcripts" below for the transcript half.
 3. Build the prompt (`WLA_PROMPTS.buildPrompt()`, in `pages/prompts.js`) and cache it (`debug:<videoId>`) — *before* calling the AI, so the Inspect modal has something to show even if the API call fails.
-4. Call `WLA_AI.analyze()`, which POSTs directly to either:
-   - `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent` (Gemini), or
-   - `https://api.anthropic.com/v1/messages` (Claude, with `anthropic-dangerous-direct-browser-access: true` — required since this is a browser-originated request, not a server).
+4. Call `WLA_AI.analyze()`, which POSTs directly to one of (`WLA_AI.PROVIDERS`):
+   - `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent` (Gemini),
+   - `https://api.anthropic.com/v1/messages` (Claude, with `anthropic-dangerous-direct-browser-access: true` — required since this is a browser-originated request, not a server), or
+   - `https://openrouter.ai/api/v1/chat/completions` (Mistral models only, pinned to Mistral's servers with `provider: {only: ["mistral"], allow_fallbacks: false, zdr: true}`).
 5. Parse the response as JSON (stripping markdown fences the model sometimes adds despite instructions), validate the shape, and cache the result.
 
-API keys live in `browser.storage.local` under `aiSettings`, per-provider (`{ provider, gemini: {apiKey, model}, claude: {apiKey, model} }`). They're never sent anywhere except the provider's own API — there's no backend to leak through.
+**Code decides, the model writes.** Wherever the answer can be computed, `pages/prompts.js` and `pages/ai.js` compute it instead of asking the model; the eval (`eval/`) showed each of these was a frequent model error:
+
+- **Output language** — `WLA_PROMPTS.languageRule()`: the "Summary language" setting if set, else the caption track's language (`en-GB` → "English" via `Intl.DisplayNames`), else the model judges from title and description.
+- **List length** — `WLA_PROMPTS.listCount()` reads "N tips/ways/Fehler/…" from the title and the prompt asks for exactly N takeaways.
+- **Timestamps** — the model copies the `[M:SS]` marker text; `WLA_AI.parseTimestamp()` converts it to seconds.
+- **Tags** — `WLA_AI.toTagList()` accepts a plain string where a list was asked for.
+- **Transcript length** — `WLA_PROMPTS.capTranscript()` (see "3. Transcripts").
+
+**Prompt rules that came from the eval.** Each one answers a problem seen across several models, so check before removing it:
+
+- `no_repeats` — the same point often appeared in the summary, the click-bait answer and the first takeaway. Each field now has its own job.
+- `writing` — vague points ("gives tips"), overstated claims, and filler such as "Hinweis: dieser Abschnitt ist ausführlich" (the old prompt asked for "a brief hint").
+- `clickbait` — answers were missing for "Why…" titles and given for plain list titles.
+- `takeaways` — "worth watching" was used for more than half of the points by some models, and sponsor segments showed up as takeaways. A point is now marked for one of two reasons, `visual` (the picture matters) or `in depth` (too involved for two sentences), with a few words in `why`; the UI shows both as "worth watching". The number of points is up to the model, below a limit from `maxTakeaways()`. `eval/label-test.js` compares wordings of this rule.
+
+The Claude and OpenRouter calls send `max_tokens: WLA_AI.MAX_OUTPUT_TOKENS` (24,000). Thinking counts toward it: at 2,500 about half of Haiku 5.5's answers were cut off mid-JSON, and at 8,000 a 60-item list still was. Only generated tokens are billed.
+
+Thinking is kept low because the eval showed no gain from more: `claudeEffort()` sends `effort: "low"` for Haiku 5.5 and later (older Haiku models don't support the setting), and Mistral gets `reasoning: {effort: "minimal"}`.
+
+To add a provider: an entry in `WLA_AI.PROVIDERS`, a `call…` function, a key hint in `KEY_HINTS` (`pages/watchlater.js`), a radio card in `pages/watchlater.html`, and the host in `manifest.json`.
+
+API keys live in `browser.storage.local` under `aiSettings`, per-provider (`{ provider, gemini: {apiKey, model}, claude: {apiKey, model}, openrouter: {apiKey, model} }`; an empty model means the provider's default). The summary language is `aiSettings.outputLanguage` (`""` = same as the video). Keys are never sent anywhere except the provider's own API — there's no backend to leak through.
 
 ### 3. Transcripts
 
@@ -104,6 +126,7 @@ API keys live in `browser.storage.local` under `aiSettings`, per-provider (`{ pr
 
 - Checked against a separate cache first (`transcript:<videoId>`): `status: "ok"` or `"none"` are treated as permanent facts about the video and never re-fetched; `status: "offline"` (harvester unreachable) is always retried on the next analysis.
 - The harvester itself (`harvester/transcript.js`) fetches via the [`yt-caption-kit`](https://www.npmjs.com/package/yt-caption-kit) npm package — no headless browser, no login. An earlier design considered driving a real Playwright browser to open the YouTube transcript panel (the only approach that reliably worked when done by hand), but `yt-caption-kit` reaches the same public endpoint YouTube's transcript panel uses without needing to render a page at all, which turned out to be simpler and faster. Requests are serialized through a one-at-a-time queue to avoid hammering YouTube.
+- The harvester returns the **full** transcript (with `[M:SS]` markers about every 10 s). The extension decides how much of it goes to the model: `WLA_PROMPTS.capTranscript()` in `pages/prompts.js` keeps the first `transcriptMaxChars` (50,000 ≈ the first 50 minutes of speech) and appends a note telling the model the rest is missing. A cut analysis shows a "Long transcript" note with an **Analyse full transcript** button that re-runs it uncut. Bump `TRANSCRIPT_PICK_VERSION` in `pages/watchlater.js` when the harvester's output changes, so cached transcripts are fetched again.
 - If the harvester is down or a video has no transcript, AI analysis still proceeds on metadata + comments alone — never blocked on the transcript.
 
 ### Debugging

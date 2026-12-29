@@ -1,0 +1,117 @@
+{
+ "kind": "redundancy",
+ "models": {
+  "claude-haiku-4.5-cli": {
+   "n": 53,
+   "clickbaitInRest": 0.5148430529691888,
+   "clickbaitInSummary": 0.33695383198050116,
+   "summaryInTakeaways": 0.4551213194351447,
+   "words": 222.9056603773585,
+   "clickbaitGiven": 0.4528301886792453
+  },
+  "claude-haiku-5.5-cli": {
+   "n": 53,
+   "clickbaitInRest": 0.5559570651055258,
+   "clickbaitInSummary": 0.34603488238138097,
+   "summaryInTakeaways": 0.43589972487871453,
+   "words": 219.0188679245283,
+   "clickbaitGiven": 0.4716981132075472
+  },
+  "claude-sonnet-5.5-cli": {
+   "n": 53,
+   "clickbaitInRest": 0.5952668844324597,
+   "clickbaitInSummary": 0.4059700906226864,
+   "summaryInTakeaways": 0.4530301309650666,
+   "words": 232.62264150943398,
+   "clickbaitGiven": 0.49056603773584906
+  },
+  "claude-haiku-5.5-or": {
+   "n": 49,
+   "clickbaitInRest": 0.6403901699796362,
+   "clickbaitInSummary": 0.40213152105452415,
+   "summaryInTakeaways": 0.42363449526315855,
+   "words": 201.59183673469389,
+   "clickbaitGiven": 0.5306122448979592
+  },
+  "claude-haiku-5.5-or-low": {
+   "n": 50,
+   "clickbaitInRest": 0.5179287990397566,
+   "clickbaitInSummary": 0.33308053857865894,
+   "summaryInTakeaways": 0.42562325000427287,
+   "words": 199.44,
+   "clickbaitGiven": 0.56
+  },
+  "claude-haiku-5.5-or-off": {
+   "n": 53,
+   "clickbaitInRest": 0.5048429140078982,
+   "clickbaitInSummary": 0.3435575141120975,
+   "summaryInTakeaways": 0.4382432311868859,
+   "words": 224.54716981132074,
+   "clickbaitGiven": 0.5660377358490566
+  },
+  "gemini-2.5-flash": {
+   "n": 53,
+   "clickbaitInRest": 0.5725670790782352,
+   "clickbaitInSummary": 0.42983029919402305,
+   "summaryInTakeaways": 0.3738148213522975,
+   "words": 191.9433962264151,
+   "clickbaitGiven": 0.5471698113207547
+  },
+  "gemini-3.1-flash-lite": {
+   "n": 53,
+   "clickbaitInRest": 0.5599579119138604,
+   "clickbaitInSummary": 0.35513514257278617,
+   "summaryInTakeaways": 0.33880613127320797,
+   "words": 179.11320754716982,
+   "clickbaitGiven": 0.5283018867924528
+  },
+  "gemini-3.5-flash-lite": {
+   "n": 53,
+   "clickbaitInRest": 0.6129853456534128,
+   "clickbaitInSummary": 0.4839046686334945,
+   "summaryInTakeaways": 0.3749085326876021,
+   "words": 196.81132075471697,
+   "clickbaitGiven": 0.5283018867924528
+  },
+  "gemini-3.8-flash-or": {
+   "n": 50,
+   "clickbaitInRest": 0.5299768754002164,
+   "clickbaitInSummary": 0.3880503132320335,
+   "summaryInTakeaways": 0.32365389501160324,
+   "words": 159.78,
+   "clickbaitGiven": 0.46
+  },
+  "deepseek-v4.1-flash": {
+   "n": 53,
+   "clickbaitInRest": 0.6383027531305817,
+   "clickbaitInSummary": 0.47675217749989196,
+   "summaryInTakeaways": 0.4704557405253987,
+   "words": 253.96226415094338,
+   "clickbaitGiven": 0.4716981132075472
+  },
+  "qwen4-35b-a3b": {
+   "n": 51,
+   "clickbaitInRest": 0.5392145287982921,
+   "clickbaitInSummary": 0.4437688779897243,
+   "summaryInTakeaways": 0.49688071370658593,
+   "words": 249.41176470588235,
+   "clickbaitGiven": 0.5294117647058824
+  },
+  "mistral-5-flash": {
+   "n": 51,
+   "clickbaitInRest": 0.5031146610384226,
+   "clickbaitInSummary": 0.4189071708663426,
+   "summaryInTakeaways": 0.38885498684421294,
+   "words": 178.15686274509804,
+   "clickbaitGiven": 0.47058823529411764
+  },
+  "glm-5.3-flash": {
+   "n": 53,
+   "clickbaitInRest": 0.5849453728329306,
+   "clickbaitInSummary": 0.4428589300841062,
+   "summaryInTakeaways": 0.4891623098966725,
+   "words": 216.8490566037736,
+   "clickbaitGiven": 0.5094339622641509
+  }
+ }
+}

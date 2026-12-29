@@ -24,7 +24,7 @@ no commentary. Use exactly this shape:
 {
   "summary": "string",
   "clickbait": "string or null",
-  "takeaways": [{"label": "simple"|"worth watching", "point": "string", "ts": "M:SS"|null}] or null,
+  "takeaways": [{"label": "simple"|"visual"|"in depth", "why": "string or null", "point": "string", "ts": "M:SS"|null}] or null,
   "tags": { "context": ["string"], "type": ["string"] },
   "sentiment": {
     "positive": number, "neutral": number, "critical": number,
@@ -41,10 +41,33 @@ Keep these exactly as specified (in English) regardless of the video's language:
 takeaway "label" values, "tags" values, and sentiment "tone" values. Keep comment "quote" values
 verbatim in their original language.`,
 
+    // Always included — each field has its own job, so the reader never reads a point twice
+    no_repeats: `## No repetition
+The user reads "summary", "clickbait" and "takeaways" one after the other, as one text. State each
+piece of information only once, in the field where it belongs:
+- "summary": what the video is about and how it approaches the topic. If "clickbait" is filled, do
+  not give that answer away here. Do not list the points that follow as takeaways.
+- "clickbait": only the answer to the title.
+- "takeaways": the video's most important points beyond the two fields above — its main advice,
+  reasons, findings or steps, with the detail that makes them useful. Do not restate the summary or
+  the click-bait answer, and do not make the same point twice.
+Before you answer, check each takeaway: leave it out if it tells the reader nothing new, or if it is
+a side detail the video only mentions in passing. Fewer points are better than repeats or trivia.
+Exception: if the title promises a list, the takeaways must still contain every item of it.`,
+
+    // Always included — wording and accuracy problems seen across models in the eval
+    writing: `## Writing style
+- Be concrete: name the actual number, person, product or reason. A takeaway states the tip
+  itself, not that the video gives tips.
+- Plain, short sentences, one idea per takeaway. Do not open with "In this video" or "The video".
+- Stay with what the source says. Keep names, numbers and units exact, do not add outside
+  knowledge, and do not turn a "may" into a "does". Present opinions as the speaker's view.
+- No comments about the analysis itself, and no notes such as "Hint: this section is detailed".`,
+
     // Used when a transcript is available
     summary_transcript: `## Summary
 Write a 1-3 sentence summary of what this video covers. Use the transcript as the primary source —
-it is far more accurate than the description. Focus on what the viewer will actually learn or see.
+it is far more accurate than the description. Say what the viewer will get from watching.
 Do not pad or speculate wildly.`,
 
     // Used when no transcript is available
@@ -54,10 +77,14 @@ If the title is vague or click-baity, note this briefly. Do not pad or speculate
 
     // Always included — set to null when title is not click-baity
     clickbait: `## Click-bait answer
-If the video title poses a question or makes a click-baity promise ("Is X the best?",
-"You won't believe…", "The truth about…", etc.), provide a direct tl;dr answer based on
-the transcript or description and put it in the "clickbait" field.
-Set "clickbait" to null if the title is straightforward or if the answer is not discernible.`,
+Fill "clickbait" when the title leaves the viewer with an open question: it asks something
+("Is X the best?", "Is it still worth…", "Why does…"), announces a reason without giving it
+("Why I quit…", "Why it's my favourite"), or teases
+something it does not name ("The truth about…", "This one mistake…", "You won't believe…").
+Give the direct answer in 1-2 short sentences, including the actual reason, name or verdict, based
+on the transcript or description. If the video leaves it open, say so.
+Set "clickbait" to null if the title is straightforward, if it only announces a list or tutorial
+("10 tips for…", "How to…"), or if the answer is not discernible.`,
 
     // Requires transcript — set takeaways to null when no transcript
     takeaways: `## Key takeaways
@@ -66,14 +93,26 @@ Based on the transcript, extract key points a viewer could take away from this v
 {{listRule}}
 
 For each point:
-- Classify as "simple" (one-liner, no need to watch) or "worth watching" (nuance/context adds value; add a brief hint)
+- Set "label" by asking: after reading this point, would the user still gain a lot by watching that
+  part of the video? There are only two reasons to say yes:
+  "visual": the passage SHOWS something words cannot carry — steps on a screen, a hand technique, a
+  before/after, a chart, footage. You only have the transcript, so look for signs: the speaker
+  points at things ("as you can see", "here", "like this") or performs the action while talking.
+  "in depth": the passage EXPLAINS something too involved for one or two sentences — a chain of
+  reasoning, a mechanism or a worked example that the user would only half understand from the point.
+  Otherwise use "simple": plain facts, news, opinions, and tips the user can follow from the text
+  alone, even if they are important or interesting. Do not explain the label in the point.
+- "why": for "visual" and "in depth", say in 2-6 words what the user gets by watching that they do not
+  get from the point, e.g. "shows the wrist angle", "walks through the calculation". Name the thing;
+  never write "more detail" or "worth watching". Use null for "simple".
+- Leave out sponsor segments, self-promotion and calls to subscribe.
 - Add "ts": the [M:SS] marker immediately before the passage where this point is discussed,
   copied exactly as it appears in the transcript but without the brackets — e.g. "12:34" for
   [12:34], "75:02" for [75:02]. Do not convert it to seconds or reformat it. Every marker is
   a reliable seek point — always provide ts when a transcript is present; only set null if
   the passage genuinely cannot be located.
 
-Return as [{"label": "simple"|"worth watching", "point": "...", "ts": "M:SS"|null}].
+Return as [{"label": "simple"|"visual"|"in depth", "why": "string or null", "point": "...", "ts": "M:SS"|null}].
 If no transcript is available, set "takeaways" to null.`,
 
     // {{listRule}} when listCount() found "N tips/ways/…" in the title
@@ -84,7 +123,9 @@ brief. Do not merge, skip or add items.`,
     // {{listRule}} otherwise (lists announced in words, "Top ten…", or no list at all)
     list_general: `LIST DETECTION: If the title promises a numbered list ("eight ways to…", "Top ten…",
 "N reasons/things/steps/mistakes/hacks/…"), expand ALL those items as short headline-style
-takeaways — one per listed item, even if some must be brief. Otherwise list 1–5 key points.`,
+takeaways — one per listed item, even if some must be brief. Otherwise return as many points as the video has important, distinct things to say, and at most
+{{maxPoints}}. That is a limit, not a target: a video with one idea needs only 2 or 3 points. Before you add
+a point, ask whether the user would miss it. If not, leave it out.`,
 
     tags: `## Contextual tags
 Classify the video on two axes. Choose ONLY from these exact values:
@@ -159,6 +200,15 @@ If NO comments are provided, set the entire "sentiment" field to null.`,
     return null;
   },
 
+  // Most takeaways a video may get when its title promises no list: 4 for a short clip, one more
+  // per 8 minutes, 10 at most (only about the first 50 minutes reach the model). The model picks the
+  // number; this keeps it from going overboard. Unknown length ("LIVE", missing) → 6.
+  maxTakeaways(duration) {
+    if (!/^\d+(:\d+)+$/.test(String(duration ?? "").trim())) return 6;
+    const minutes = String(duration).trim().split(":").reduce((a, x) => a * 60 + Number(x), 0) / 60;
+    return Math.min(10, Math.max(4, Math.round(4 + minutes / 8)));
+  },
+
   // --------------------------------------------------------------------------
   // Output language, decided in code (first match wins):
   //   1. outputLanguage setting ("de", "en", …) → always that language
@@ -175,7 +225,7 @@ If NO comments are provided, set the entire "sentiment" field to null.`,
   },
 
   languageRule(outputLanguage, transcriptLang) {
-    const fields = `"summary", "clickbait", each takeaway "point", and each sentiment "theme"`;
+    const fields = `"summary", "clickbait", each takeaway "point" and "why", and each sentiment "theme"`;
     const fixed = this.languageName(outputLanguage);
     if (fixed) {
       return `Write all free-text values in ${fixed}: ${fields}. Use ${fixed} even when the video is in another language.`;
@@ -208,7 +258,7 @@ If NO comments are provided, set the entire "sentiment" field to null.`,
     const listN = this.listCount(video.title);
     const listRule = listN
       ? this.sections.list_exact.replaceAll("{{listN}}", String(listN))
-      : this.sections.list_general;
+      : this.sections.list_general.replaceAll("{{maxPoints}}", String(this.maxTakeaways(video.duration)));
     const fill = (tpl) => tpl
       .replaceAll("{{listRule}}", listRule)
       .replaceAll("{{languageRule}}", languageRule)
@@ -232,6 +282,10 @@ If NO comments are provided, set the entire "sentiment" field to null.`,
       `Description snippet: ${video.description || "(none)"}`,
       ``,
       fill(this.sections.language),
+      ``,
+      fill(this.sections.no_repeats),
+      ``,
+      fill(this.sections.writing),
       ``,
       fill(summaryPrompt),
       ``,

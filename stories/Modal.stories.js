@@ -38,7 +38,7 @@ export const Default = {
             label="Google Gemini" sublabel="Free tier · ~250 req/day" checked>
           </wla-radio-card>
           <wla-radio-card name="provider" value="claude"
-            label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.001–0.01/video">
+            label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.002/video">
           </wla-radio-card>
           <wla-form-field label="API Key" type="password" placeholder="Paste your API key"></wla-form-field>
         </div>
@@ -72,7 +72,7 @@ export const Interactive = {
               label="Google Gemini" sublabel="Free tier · ~250 req/day" checked>
             </wla-radio-card>
             <wla-radio-card name="provider" value="claude"
-              label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.001–0.01/video">
+              label="Anthropic Claude" sublabel="Paid · Haiku ≈ $0.002/video">
             </wla-radio-card>
             <wla-form-field label="API Key" type="password" placeholder="Paste your API key"></wla-form-field>
           </div>

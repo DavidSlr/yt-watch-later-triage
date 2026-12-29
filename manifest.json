@@ -14,6 +14,7 @@
     "*://*.youtube-nocookie.com/*",
     "https://generativelanguage.googleapis.com/*",
     "https://api.anthropic.com/*",
+    "https://openrouter.ai/*",
     "http://localhost:47823/*"
   ],
   "optional_host_permissions": [

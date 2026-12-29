@@ -32,8 +32,9 @@ export const Simple = {
 export const WorthWatching = {
   render: () => list([{
     ts: 312,
-    label: 'worth watching',
-    point: 'The author shows a subtle gotcha with closures inside loops that trips up most developers — watch the live demo.',
+    label: 'visual',
+    why: 'shows the bug live',
+    point: 'Closures inside loops capture the variable, not its value.',
   }]),
 };
 

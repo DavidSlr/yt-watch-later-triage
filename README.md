@@ -23,7 +23,7 @@ For each video it offers
 - Download the extension as a `.xpi` from [Releases](https://github.com/DavidSlr/yt-watch-later-triage/releases) and drag the file into Firefox.
 - Run the transcript harvester: `docker run -d --name wla-transcript-harvester --restart unless-stopped -p 47823:47823 -e WLA_HARVESTER_PORT=47823 ghcr.io/davidslr/wla-transcript-harvester:latest`
 - Make sure you're logged into YouTube
-- Click the extension icon in Firefox and add your Gemini or Claude API key in the settings ([details](#3-ai-provider))
+- Click the extension icon in Firefox and add your Claude, Gemini or OpenRouter API key in the settings ([details](#3-ai-provider))
 
 ### 1. The extension
 
@@ -53,9 +53,12 @@ Either way, this starts a local service on `http://localhost:47823`. Point the e
 
 ### 3. AI provider
 
-Open the extension's settings (gear icon) and add an API key for either:
-- **Anthropic Claude (recommended)** — paid. Create an account at [platform.claude.com](https://platform.claude.com), add a small budget, and grab an API key. This is a separate API account — it does not work with your Claude.ai subscription. During testing, analyzing around 130 videos cost about $0.70.
+Open the extension's settings (gear icon) and add an API key for one of:
+- **Anthropic Claude (recommended)** — paid. Create an account at [platform.claude.com](https://platform.claude.com), add a small budget, and grab an API key. This is a separate API account — it does not work with your Claude.ai subscription. The default, Claude Haiku 5.5, costs about $0.17 per 100 videos ([how it was chosen](eval/REPORT.md)).
 - **Google Gemini (free)** — ~250 requests/day, no card required. Get a key at [aistudio.google.com](https://aistudio.google.com/apikey). It sometimes refuses requests during periods of high load from other users.
+- **Mistral** — paid, through [OpenRouter](https://openrouter.ai/settings/keys). Mistral models only, on Mistral's own servers with zero data retention. The default, Mistral 5 Flash, scored slightly higher than Haiku 5.5 but is slower (often 10–20 seconds). It cost $0.13 per 100 videos during a 50% discount; without it, about $0.25.
+
+The **Model** field offers suggestions and accepts any other model ID from the same provider, so new models work without an update.
 
 Without an AI provider set up, you can still browse your Watch Later list — you just won't get any analysis.
 
@@ -76,7 +79,7 @@ Without an AI provider set up, you can still browse your Watch Later list — yo
 YouTube's official Data API blocks Watch Later access. This extension sidesteps that by fetching `youtube.com/playlist?list=WL` directly from within Firefox, where your session cookies are already present. It parses YouTube's embedded page data (`ytInitialData`) to extract video metadata, and uses YouTube's internal InnerTube API (same authenticated session) for removal, comments, and player data.
 
 Two optional pieces extend this:
-- **AI analysis** — bring your own API key (Google Gemini or Anthropic Claude) in the extension's settings. The extension sends video metadata, transcript, and comments to your chosen provider and renders the response as a summary, takeaways, sentiment breakdown, and tags.
+- **AI analysis** — bring your own API key (Anthropic Claude, Google Gemini, or Mistral through OpenRouter) in the extension's settings. The extension sends video metadata, transcript, and comments to your chosen provider and renders the response as a summary, takeaways, sentiment breakdown, and tags.
 - **Transcript harvester** — a small local Docker service that fetches public video transcripts (logged out, no credentials involved) so the AI has more than just metadata to work from. Optional but highly recommended — without it, AI analysis still runs on metadata and comments alone.
 
 ---
@@ -129,7 +132,7 @@ yt-watch-later-triage/
 │
 ├── pages/                     The extension's tab UI
 │   ├── watchlater.html/js/css   Player, sidebar, queue
-│   ├── ai.js                    Gemini + Claude provider adapter
+│   ├── ai.js                    AI providers (Gemini, Claude, OpenRouter)
 │   ├── prompts.js                AI prompt templates
 │   ├── components.js            Imports the wla-* components (bundle entry point)
 │   └── components.bundle.js     Built bundle the page actually loads (gitignored)
