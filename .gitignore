@@ -15,3 +15,7 @@ web-ext-artifacts/
 # Personal draft material for portfolio case study (not project docs)
 case-study/
 prompts-condensed.md
+
+# LLM eval: frozen inputs (third-party transcripts/comments) and raw model outputs stay local
+eval/data/
+eval/.env

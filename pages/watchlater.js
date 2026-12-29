@@ -211,13 +211,16 @@ window.addEventListener("message", (e) => {
 const ANALYSIS_CACHE_MAX = 200;
 let analysisInFlightFor = null;
 
-async function ensureAnalysis(videoId, force = false) {
+// opts.fullTranscript: send the whole transcript instead of the first
+// WLA_PROMPTS.transcriptMaxChars characters (the "Analyse full transcript" button).
+async function ensureAnalysis(videoId, force = false, { fullTranscript = false } = {}) {
   if (!(await WLA_AI.isConfigured())) { setAiPanelsNoKey(); return; }
 
   if (!force) {
     const cached = await getCachedAnalysis(videoId);
-    if (cached) {
-      renderAnalysis(cached.data);
+    const { outputLanguage } = await WLA_AI.getSettings();
+    if (cached && (cached.outputLanguage ?? "") === outputLanguage) {
+      renderAnalysis(cached.data, undefined, cached.transcriptCut ?? null);
       setAiStatus(`Generated ${formatRelativeTime(new Date(cached.ts))}`, { refresh: videoId });
       showInspectBtn(videoId);
       return;
@@ -283,17 +286,22 @@ async function ensureAnalysis(videoId, force = false) {
 
     // Build and persist the prompt + transcript BEFORE calling the AI so the
     // inspect modal works even if the AI call fails.
-    const builtPrompt = WLA_PROMPTS.buildPrompt(video, comments, transcript, transcriptLang);
+    const { outputLanguage } = await WLA_AI.getSettings();
+    const promptOpts = { maxTranscriptChars: fullTranscript ? null : WLA_PROMPTS.transcriptMaxChars, outputLanguage };
+    const cap = WLA_PROMPTS.capTranscript(transcript, promptOpts.maxTranscriptChars, video.duration);
+    const transcriptCut = cap.cut ? { coveredSec: cap.coveredSec, totalChars: cap.totalChars } : null;
+    if (cap.cut) dbg("INFO", `Transcript for ${videoId} cut to ${promptOpts.maxTranscriptChars} of ${cap.totalChars} chars`);
+    const builtPrompt = WLA_PROMPTS.buildPrompt(video, comments, transcript, transcriptLang, promptOpts);
     await setCachedDebugInfo(videoId, { transcript, transcriptStatus, transcriptError, prompt: builtPrompt });
     if (currentVideoId === videoId) showInspectBtn(videoId);
 
-    const data = await WLA_AI.analyze(video, comments, transcript, transcriptLang);
-    await setCachedAnalysis(videoId, data);
+    const data = await WLA_AI.analyze(video, comments, transcript, transcriptLang, promptOpts);
+    await setCachedAnalysis(videoId, data, { transcriptCut });
     dbg("INFO", `Analysis complete for ${videoId}`);
 
     // Don't clobber the panels if the user has moved on to another video
     if (currentVideoId === videoId) {
-      renderAnalysis(data, transcriptStatus);
+      renderAnalysis(data, transcriptStatus, transcriptCut);
       setAiStatus("Generated just now", { refresh: videoId });
     }
   } catch (err) {
@@ -324,9 +332,10 @@ async function setCachedDebugInfo(videoId, info) {
 
 // ── Transcript cache (storage.local, persistent) ─────────────────────────────
 // Keyed by `transcript:${videoId}`. Stores { transcript, language, status, pick, fetchedAt }.
-// Bump TRANSCRIPT_PICK_VERSION whenever the harvester's track selection changes in a way
-// that makes previously cached "ok" transcripts wrong (e.g. a dubbed track was chosen).
-const TRANSCRIPT_PICK_VERSION = 2;
+// Bump TRANSCRIPT_PICK_VERSION whenever the harvester's output changes in a way that makes
+// previously cached "ok" transcripts wrong: 2 = a dubbed track was chosen, 3 = harvester
+// cut every transcript at 10,000 characters (it now returns the full transcript).
+const TRANSCRIPT_PICK_VERSION = 3;
 // "ok" and "none" are stable facts → always reuse. "offline" is transient →
 // never cache so the harvester is retried once it's back up.
 async function getCachedTranscript(videoId) {
@@ -349,10 +358,10 @@ async function getCachedAnalysis(videoId) {
   return obj[key] ?? null;
 }
 
-async function setCachedAnalysis(videoId, data) {
+async function setCachedAnalysis(videoId, data, { transcriptCut = null } = {}) {
   const settings = await WLA_AI.getSettings();
   await browser.storage.local.set({
-    [`analysis:${videoId}`]: { data, ts: Date.now(), provider: settings.provider, model: settings.model },
+    [`analysis:${videoId}`]: { data, ts: Date.now(), provider: settings.provider, model: settings.model, outputLanguage: settings.outputLanguage, transcriptCut },
   });
 
   const { analysisIndex = [] } = await browser.storage.local.get("analysisIndex");
@@ -478,7 +487,9 @@ function setAiLoading(loading) {
   document.getElementById("ai-loading").hidden = !loading;
 }
 
-function renderAnalysis(data, transcriptStatus) {
+// transcriptCut: { coveredSec, totalChars } when only the start of a long
+// transcript was sent, else null.
+function renderAnalysis(data, transcriptStatus, transcriptCut = null) {
   setAiLoading(false);
   // Summary — paragraphs, optional no-transcript note, optional clickbait answer
   const summaryParts = data.summary
@@ -497,7 +508,16 @@ function renderAnalysis(data, transcriptStatus) {
   const clickbaitBlock = data.clickbait
     ? `<div class="clickbait-answer"><span class="clickbait-label">Click-bait answer</span>${escHtml(data.clickbait)}</div>`
     : "";
-  aiContent("summary").innerHTML = summaryParts + noTranscriptNote + clickbaitBlock;
+  let cutNote = "";
+  if (transcriptCut) {
+    const upTo = transcriptCut.coveredSec != null ? `the first ${WLA_PROMPTS.formatSeconds(transcriptCut.coveredSec)}` : "the start";
+    const tokens = Math.round(transcriptCut.totalChars / 4000);
+    cutNote = `<p class="no-transcript-note transcript-cut">Long transcript — only ${upTo} was analysed. ` +
+      `<button class="ai-full-transcript" title="Sends the whole transcript (about ${tokens}k tokens), which costs more">Analyse full transcript</button></p>`;
+  }
+  aiContent("summary").innerHTML = summaryParts + noTranscriptNote + cutNote + clickbaitBlock;
+  const fullBtn = aiContent("summary").querySelector(".ai-full-transcript");
+  if (fullBtn) fullBtn.addEventListener("click", () => ensureAnalysis(currentVideoId, true, { fullTranscript: true }));
 
   // Key takeaways
   if (!data.takeaways) {
@@ -506,7 +526,8 @@ function renderAnalysis(data, transcriptStatus) {
     const items = data.takeaways.map(t => {
       const tsAttr    = (t.ts != null) ? ` ts="${t.ts}"` : "";
       const labelAttr = t.label ? ` label="${escAttr(t.label)}"` : "";
-      return `<wla-takeaway${tsAttr} point="${escAttr(t.point)}"${labelAttr}></wla-takeaway>`;
+      const whyAttr   = t.why ? ` why="${escAttr(t.why)}"` : "";
+      return `<wla-takeaway${tsAttr} point="${escAttr(t.point)}"${labelAttr}${whyAttr}></wla-takeaway>`;
     }).join("");
     aiContent("takeaways").innerHTML = `<div class="takeaways-list">${items || `<p class="placeholder-note">No key takeaways identified.</p>`}</div>`;
   }
@@ -553,6 +574,7 @@ async function initAiUi() {
   const keyInput       = document.getElementById("ai-key");
   const modelInput     = document.getElementById("ai-model");
   const harvesterInput = document.getElementById("harvester-url");
+  const languageSelect = document.getElementById("output-language");
   const testResult     = document.getElementById("ai-test-result");
 
   // In-memory per-provider state so switching radio doesn't lose typed values
@@ -593,6 +615,7 @@ async function initAiUi() {
     restoreForm(activeProvider);
     const { aiSettings } = await browser.storage.local.get("aiSettings");
     harvesterInput.value = aiSettings?.harvesterUrl || "";
+    languageSelect.value = aiSettings?.outputLanguage ?? "";
     testResult.hidden = true;
     modal.open = true;
   }
@@ -606,6 +629,7 @@ async function initAiUi() {
       gemini: { ...perProvider.gemini },
       claude: { ...perProvider.claude },
       harvesterUrl: harvesterInput.value.trim() || "http://localhost:47823",
+      outputLanguage: languageSelect.value,
     };
   }
 

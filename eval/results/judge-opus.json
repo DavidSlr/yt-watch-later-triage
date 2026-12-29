@@ -1,0 +1,5247 @@
+{
+ "judge": "opus",
+ "calls": 53,
+ "errors": 0,
+ "costUsd": null,
+ "latencyMsMean": 21011.415094339623,
+ "perModel": {
+  "claude-haiku-5.5-or-low": {
+   "label": "Claude Haiku 5.5 (OpenRouter, thinking effort low)",
+   "outputsJudged": 50,
+   "faithfulness": 4.46,
+   "coverage": 4.42,
+   "clickbait": 3.7096774193548385,
+   "clickbaitRated": 31,
+   "flaggedShare": 0.74,
+   "goodShare": 0.86
+  },
+  "gemini-3.8-flash-or": {
+   "label": "Gemini 3.8 Flash (OpenRouter, Google AI Studio)",
+   "outputsJudged": 50,
+   "faithfulness": 4.52,
+   "coverage": 4.24,
+   "clickbait": 4.5,
+   "clickbaitRated": 24,
+   "flaggedShare": 0.78,
+   "goodShare": 0.76
+  },
+  "claude-haiku-5.5-cli": {
+   "label": "Claude Haiku 5.5 (claude -p)",
+   "outputsJudged": 53,
+   "faithfulness": 4.528301886792453,
+   "coverage": 4.509433962264151,
+   "clickbait": 3.793103448275862,
+   "clickbaitRated": 29,
+   "flaggedShare": 0.6792452830188679,
+   "goodShare": 0.7924528301886793
+  },
+  "claude-haiku-5.5-or-off": {
+   "label": "Claude Haiku 5.5 (OpenRouter, thinking off)",
+   "outputsJudged": 53,
+   "faithfulness": 4.415094339622642,
+   "coverage": 4.509433962264151,
+   "clickbait": 3.75,
+   "clickbaitRated": 32,
+   "flaggedShare": 0.7358490566037735,
+   "goodShare": 0.8490566037735849
+  },
+  "claude-sonnet-5.5-cli": {
+   "label": "Claude Sonnet 5.5 (claude -p)",
+   "outputsJudged": 53,
+   "faithfulness": 4.660377358490566,
+   "coverage": 4.90566037735849,
+   "clickbait": 4.615384615384615,
+   "clickbaitRated": 26,
+   "flaggedShare": 0.37735849056603776,
+   "goodShare": 0.9622641509433962
+  },
+  "mistral-5-flash": {
+   "label": "Mistral 5 Flash",
+   "outputsJudged": 51,
+   "faithfulness": 4.823529411764706,
+   "coverage": 4.627450980392157,
+   "clickbait": 4.230769230769231,
+   "clickbaitRated": 26,
+   "flaggedShare": 0.5294117647058824,
+   "goodShare": 0.9607843137254902
+  },
+  "glm-5.3-flash": {
+   "label": "GLM 5.3 Flash",
+   "outputsJudged": 53,
+   "faithfulness": 4.60377358490566,
+   "coverage": 4.69811320754717,
+   "clickbait": 4.357142857142857,
+   "clickbaitRated": 28,
+   "flaggedShare": 0.5471698113207547,
+   "goodShare": 0.8867924528301887
+  },
+  "gemini-3.1-flash-lite": {
+   "label": "Gemini 3.1 Flash-Lite",
+   "outputsJudged": 53,
+   "faithfulness": 4.320754716981132,
+   "coverage": 3.8679245283018866,
+   "clickbait": 3.8,
+   "clickbaitRated": 30,
+   "flaggedShare": 0.8679245283018868,
+   "goodShare": 0.5849056603773585
+  },
+  "claude-haiku-4.5-cli": {
+   "label": "Claude Haiku 4.5 (claude -p)",
+   "outputsJudged": 53,
+   "faithfulness": 4.0754716981132075,
+   "coverage": 4.452830188679245,
+   "clickbait": 4.08,
+   "clickbaitRated": 25,
+   "flaggedShare": 0.8113207547169812,
+   "goodShare": 0.7358490566037735
+  },
+  "gemini-2.5-flash": {
+   "label": "Gemini 2.5 Flash",
+   "outputsJudged": 53,
+   "faithfulness": 4.528301886792453,
+   "coverage": 4,
+   "clickbait": 3.5757575757575757,
+   "clickbaitRated": 33,
+   "flaggedShare": 0.9056603773584906,
+   "goodShare": 0.660377358490566
+  },
+  "deepseek-v4.1-flash": {
+   "label": "DeepSeek V4.1 Flash",
+   "outputsJudged": 53,
+   "faithfulness": 4.584905660377358,
+   "coverage": 4.69811320754717,
+   "clickbait": 3.9642857142857144,
+   "clickbaitRated": 28,
+   "flaggedShare": 0.5849056603773585,
+   "goodShare": 0.9245283018867925
+  },
+  "qwen4-35b-a3b": {
+   "label": "Qwen4 35B-A3B",
+   "outputsJudged": 51,
+   "faithfulness": 4.2745098039215685,
+   "coverage": 4.549019607843137,
+   "clickbait": 4.111111111111111,
+   "clickbaitRated": 27,
+   "flaggedShare": 0.7450980392156863,
+   "goodShare": 0.8627450980392157
+  },
+  "gemini-3.5-flash-lite": {
+   "label": "Gemini 3.5 Flash-Lite",
+   "outputsJudged": 53,
+   "faithfulness": 4.566037735849057,
+   "coverage": 4.09433962264151,
+   "clickbait": 3.5,
+   "clickbaitRated": 32,
+   "flaggedShare": 0.9056603773584906,
+   "goodShare": 0.7924528301886793
+  },
+  "claude-haiku-5.5-or": {
+   "label": "Claude Haiku 5.5 (OpenRouter, default thinking)",
+   "outputsJudged": 49,
+   "faithfulness": 4.673469387755102,
+   "coverage": 4.285714285714286,
+   "clickbait": 4,
+   "clickbaitRated": 29,
+   "flaggedShare": 0.7142857142857143,
+   "goodShare": 0.7551020408163265
+  }
+ },
+ "cases": [
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 2,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 2,
+   "clickbait": null
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 1
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 2,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 1
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 1
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 2
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": 2
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 2
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 4
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 3,
+   "clickbait": 1
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 2,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 1
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 2,
+   "coverage": 4,
+   "clickbait": 2
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 3,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 2,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 1
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 3,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 3,
+   "clickbait": 3
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": null
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": null
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 2,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "gemini-2.5-flash",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "gemini-3.8-flash-or",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "glm-5.3-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-haiku-5.5-or-low",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "qwen4-35b-a3b",
+   "faithfulness": 2,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-haiku-5.5-or",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-sonnet-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 5
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-haiku-5.5-cli",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "gemini-3.1-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "gemini-3.5-flash-lite",
+   "faithfulness": 5,
+   "coverage": 4,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "deepseek-v4.1-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "mistral-5-flash",
+   "faithfulness": 5,
+   "coverage": 5,
+   "clickbait": 4
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-haiku-5.5-or-off",
+   "faithfulness": 4,
+   "coverage": 5,
+   "clickbait": 3
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "modelKey": "claude-haiku-4.5-cli",
+   "faithfulness": 4,
+   "coverage": 3,
+   "clickbait": 2
+  }
+ ]
+}

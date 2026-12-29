@@ -1,0 +1,18 @@
+{
+  "priceDate": "2026-12-18",
+  "currency": "USD",
+  "note": "List prices per 1M tokens, standard tier (no batch, no caching). Output price includes thinking/reasoning tokens. OpenRouter-routed models are not listed here: their cost is the per-request cost OpenRouter reports.",
+  "sources": {
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-18)",
+    "google": "https://aistudio.google.com/docs/pricing (read 2026-12-18, paid tier, standard)"
+  },
+  "models": {
+    "claude-haiku-4-5": { "inputPerMTok": 1.0, "outputPerMTok": 5.0 },
+    "claude-haiku-5-5": { "inputPerMTok": 0.10, "outputPerMTok": 0.50, "note": "prompts <=100k tokens; all eval prompts are far below that" },
+    "claude-sonnet-5-5": { "inputPerMTok": 2.0, "outputPerMTok": 10.0 },
+    "gemini-2.5-flash": { "inputPerMTok": 0.30, "outputPerMTok": 2.50, "note": "NOT on Google's pricing page on 2026-12-18 (likely deprecated); last published list price. Free tier existed." },
+    "gemini-3.1-flash-lite": { "inputPerMTok": 0.25, "outputPerMTok": 1.50, "freeTier": true },
+    "gemini-3.5-flash-lite": { "inputPerMTok": 0.30, "outputPerMTok": 2.50, "freeTier": true },
+    "gemini-3.8-flash": { "inputPerMTok": 0.75, "outputPerMTok": 3.75, "freeTier": true, "note": "price through 2026-12-31; rises to 1.50 / 7.50 on 2027-01-01" }
+  }
+}

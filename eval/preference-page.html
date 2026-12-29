@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Which would you rather read?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #66666c; --line: #d4d4da; --bg: #fff; --card: #f6f6f8; --accent: #2f5bd3; --on: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e9e9ec; --muted: #a5a5ad; --line: #3a3a40; --bg: #18181b; --card: #222226; --accent: #8fb0ff; --on: #111; } }
+  body { font: 16px/1.55 system-ui, sans-serif; color: var(--fg); background: var(--bg); max-width: 1080px; margin: 0 auto; padding: 20px 20px 110px; }
+  h1 { font-size: 20px; margin: 4px 0; } .muted { color: var(--muted); font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+  .out { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; background: var(--card); }
+  .out p { margin: 0 0 10px; } .out ul { padding-left: 20px; margin: 0; } .out li { margin-bottom: 6px; }
+  .k { font-size: 13px; color: var(--muted); display: block; }
+  .bar { position: fixed; inset: auto 0 0 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button { font: inherit; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
+  button.on, button.main { background: var(--accent); color: var(--on); border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style></head><body>
+<div class="muted" id="count"></div>
+<main id="main"></main>
+<div class="bar" id="bar"></div>
+<script>
+const ITEMS = /*DATA*/null;
+const KEY = "wla-eval-preference-v1";
+const picks = JSON.parse(localStorage.getItem(KEY) || "{}");
+let i = ITEMS.findIndex(x => !picks[x.caseId]); if (i < 0) i = ITEMS.length;
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+function card(d) {
+  const c = el("div", null, "out");
+  c.append(el("p", d.summary));
+  if (d.clickbait) { const p = el("p"); p.append(el("span", "Click-bait answer", "k"), d.clickbait); c.append(p); }
+  const ul = el("ul"); d.takeaways.forEach(t => ul.append(el("li", t.point))); c.append(ul);
+  return c;
+}
+function button(text, fn, cls) { const b = el("button", text, cls); b.onclick = fn; return b; }
+function pick(p) { if (i >= ITEMS.length) return; picks[ITEMS[i].caseId] = p; localStorage.setItem(KEY, JSON.stringify(picks)); i++; render(); }
+function back() { if (i > 0) { i--; render(); } }
+function download() {
+  const votes = ITEMS.map(x => ({ caseId: x.caseId, left: x.left, right: x.right, pick: picks[x.caseId] ?? null }));
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ votes }, null, 1)], { type: "application/json" }));
+  a.download = "preference-human.json"; a.click();
+}
+function render() {
+  const main = $("main"), bar = $("bar"); main.replaceChildren(); bar.replaceChildren(); scrollTo(0, 0);
+  const done = Object.keys(picks).length;
+  if (i >= ITEMS.length) {
+    $("count").textContent = done + " of " + ITEMS.length + " answered";
+    main.append(el("h1", "Done, thank you"), el("p", "Download your answers. The file can stay in your Downloads folder."));
+    bar.append(button("Back", back), button("Download answers", download, "main"));
+    return;
+  }
+  const x = ITEMS[i], cur = picks[x.caseId];
+  $("count").textContent = (i + 1) + " of " + ITEMS.length + ". Which would you rather read? Go with your first impression. Keys: 1 left, 2 same, 3 right.";
+  main.append(el("h1", x.title), el("div", x.channel + ", " + x.duration, "muted"));
+  const two = el("div", null, "two"); two.append(card(x.L), card(x.R)); main.append(two);
+  bar.append(button("Back", back), button("Left", () => pick("left"), cur === "left" && "on"), button("About the same", () => pick("same"), cur === "same" && "on"),
+    button("Right", () => pick("right"), cur === "right" && "on"), button("Stop and download", download));
+}
+addEventListener("keydown", e => { const p = { 1: "left", 2: "same", 3: "right" }[e.key]; if (p && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) pick(p); });
+render();
+</script></body></html>

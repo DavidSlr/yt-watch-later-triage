@@ -1,0 +1,148 @@
+{
+ "votes": [
+  {
+   "caseId": "Fj0JEGTDBns",
+   "left": "gemini-2.5-flash",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "right"
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "left": "mistral-5-flash",
+   "right": "gemini-2.5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "gemini-2.5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "left": "mistral-5-flash",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "left"
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "same"
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "left": "mistral-5-flash",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "right"
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "left": "claude-haiku-5.5-or-low",
+   "right": "gemini-2.5-flash",
+   "pick": "left"
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "left": "mistral-5-flash",
+   "right": "gemini-2.5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "gemini-2.5-flash",
+   "pick": "same"
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "left": "claude-haiku-5.5-or-low",
+   "right": "mistral-5-flash",
+   "pick": "left"
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "left"
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "mistral-5-flash",
+   "pick": "left"
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "left": "gemini-2.5-flash",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "right"
+  },
+  {
+   "caseId": "-rsKacoLnSI",
+   "left": "mistral-5-flash",
+   "right": "gemini-2.5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "left": "gemini-2.5-flash",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "left"
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "left": "claude-haiku-5.5-or-low",
+   "right": "mistral-5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "left": "claude-haiku-5.5-or-low",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "left"
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "left": "mistral-5-flash",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "left"
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "left": "claude-haiku-5.5-or-low",
+   "right": "gemini-2.5-flash",
+   "pick": "right"
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "left": "gemini-2.5-flash",
+   "right": "mistral-5-flash",
+   "pick": "same"
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "left": "gemini-2.5-flash",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "left"
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "left": "mistral-5-flash",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "same"
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "left": "claude-sonnet-5.5-cli",
+   "right": "claude-haiku-5.5-or-low",
+   "pick": "right"
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "left": "mistral-5-flash",
+   "right": "claude-sonnet-5.5-cli",
+   "pick": "same"
+  }
+ ]
+}

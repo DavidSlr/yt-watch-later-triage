@@ -6,7 +6,9 @@
 //
 // Placeholders available in section prompts (filled by buildPrompt):
 //   {{title}} {{channel}} {{duration}} {{uploadDate}} {{description}}
-//   {{languageHint}} (transcript language note, or empty)
+//   {{languageRule}} (which language to write in — see languageRule())
+//   {{listRule}} (exact item count when the title promises a numbered list —
+//                 see listCount() — else the general list-detection rule)
 // ============================================================================
 
 const WLA_PROMPTS = {
@@ -22,7 +24,7 @@ no commentary. Use exactly this shape:
 {
   "summary": "string",
   "clickbait": "string or null",
-  "takeaways": [{"label": "simple"|"worth watching", "point": "string", "ts": number|null}] or null,
+  "takeaways": [{"label": "simple"|"worth watching", "point": "string", "ts": "M:SS"|null}] or null,
   "tags": { "context": ["string"], "type": ["string"] },
   "sentiment": {
     "positive": number, "neutral": number, "critical": number,
@@ -32,12 +34,9 @@ no commentary. Use exactly this shape:
 
   sections: {
 
-    // Always included — generated text follows the video, fixed values stay English
+    // Always included — the language is decided in code (languageRule), fixed values stay English
     language: `## Output language
-Write all free-text values in the language spoken in the video, not in the language of these
-instructions. That covers "summary", "clickbait", each takeaway "point", and each sentiment
-"theme". Determine the language from the transcript first, then the title and description.
-{{languageHint}}
+{{languageRule}}
 Keep these exactly as specified (in English) regardless of the video's language: the JSON keys,
 takeaway "label" values, "tags" values, and sentiment "tone" values. Keep comment "quote" values
 verbatim in their original language.`,
@@ -64,19 +63,28 @@ Set "clickbait" to null if the title is straightforward or if the answer is not 
     takeaways: `## Key takeaways
 Based on the transcript, extract key points a viewer could take away from this video.
 
-LIST DETECTION: If the title promises a numbered list ("8 ways to…", "5 tips for…", "Top 10…",
-"N reasons/things/steps/mistakes/hacks/…"), expand ALL those items as short headline-style
-takeaways — one per listed item, even if some must be brief. Otherwise list 1–5 key points.
+{{listRule}}
 
 For each point:
 - Classify as "simple" (one-liner, no need to watch) or "worth watching" (nuance/context adds value; add a brief hint)
-- Add "ts": the integer seconds offset where this point is discussed. Find the [M:SS] marker
-  immediately before the relevant passage in the transcript and convert it: ts = M*60 + S.
-  Every [M:SS] marker in the transcript is a reliable seek point — always provide ts when a
-  transcript is present; only set null if the passage genuinely cannot be located.
+- Add "ts": the [M:SS] marker immediately before the passage where this point is discussed,
+  copied exactly as it appears in the transcript but without the brackets — e.g. "12:34" for
+  [12:34], "75:02" for [75:02]. Do not convert it to seconds or reformat it. Every marker is
+  a reliable seek point — always provide ts when a transcript is present; only set null if
+  the passage genuinely cannot be located.
 
-Return as [{"label": "simple"|"worth watching", "point": "...", "ts": number|null}].
+Return as [{"label": "simple"|"worth watching", "point": "...", "ts": "M:SS"|null}].
 If no transcript is available, set "takeaways" to null.`,
+
+    // {{listRule}} when listCount() found "N tips/ways/…" in the title
+    list_exact: `LIST: The title promises {{listN}} items. Return exactly {{listN}} takeaways — one short
+headline-style point per listed item, in the order the video presents them, even if some must be
+brief. Do not merge, skip or add items.`,
+
+    // {{listRule}} otherwise (lists announced in words, "Top ten…", or no list at all)
+    list_general: `LIST DETECTION: If the title promises a numbered list ("eight ways to…", "Top ten…",
+"N reasons/things/steps/mistakes/hacks/…"), expand ALL those items as short headline-style
+takeaways — one per listed item, even if some must be brief. Otherwise list 1–5 key points.`,
 
     tags: `## Contextual tags
 Classify the video on two axes. Choose ONLY from these exact values:
@@ -103,21 +111,113 @@ If NO comments are provided, set the entire "sentiment" field to null.`,
   },
 
   // --------------------------------------------------------------------------
+  // Transcript length limit. The harvester returns the full transcript; this
+  // decides how much of it is sent to the model. Speech runs at roughly 1,000
+  // characters per minute (markers included), so 50,000 ≈ the first 50 minutes.
+  // A longer transcript is cut at a word boundary and ends with a note, so the
+  // model knows it only saw the start. maxChars null/0 = send everything.
+  // --------------------------------------------------------------------------
+  transcriptMaxChars: 50000,
+
+  // Returns { text, cut, coveredSec, totalChars }. coveredSec is the last
+  // [M:SS] marker that made it in (null when not cut or no marker found).
+  capTranscript(transcript, maxChars = this.transcriptMaxChars, duration = null) {
+    if (!transcript) return { text: transcript, cut: false, coveredSec: null, totalChars: 0 };
+    const totalChars = transcript.length;
+    if (!maxChars || totalChars <= maxChars) {
+      return { text: transcript, cut: false, coveredSec: null, totalChars };
+    }
+    let text = transcript.slice(0, maxChars);
+    const lastSpace = text.lastIndexOf(" ");
+    if (lastSpace > maxChars * 0.9) text = text.slice(0, lastSpace);
+    let coveredSec = null;
+    for (const m of text.matchAll(/\[(?:(\d+):)?(\d+):(\d{2})\]/g)) {
+      coveredSec = (Number(m[1] ?? 0) * 60 + Number(m[2])) * 60 + Number(m[3]);
+    }
+    const at = coveredSec != null ? ` after ${this.formatSeconds(coveredSec)}` : "";
+    const of = duration ? ` of ${duration}` : "";
+    text += `\n[Transcript cut${at}${of} to limit length. The rest of the video is not included: ` +
+      `do not describe it, and do not give "ts" values beyond this point.]`;
+    return { text, cut: true, coveredSec, totalChars };
+  },
+
+  // "8 ways to…", "20 Steuer-Tipps", "5 erreurs…" → 8 / 20 / 5; else null.
+  // A number (2–100) followed within three words by a list noun. Counting in
+  // code is exact; asking the model to count from the title was not (it
+  // matched only ~45% of the time).
+  LIST_NOUN: /(ways|tips|tipps|tricks|things|reasons|mistakes|rules|commands|steps|hacks|myths|problems|jokes|secrets|ideas|lessons|habits|signs|facts|dinge|fehler|gründe|regeln|wege|astuces|erreurs|conseils|consejos|trucos|errores)$/i,
+  listCount(title) {
+    const words = String(title ?? "").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+    for (let i = 0; i < words.length; i++) {
+      if (!/^\d{1,3}$/.test(words[i])) continue;
+      const n = Number(words[i]);
+      if (n < 2 || n > 100) continue;
+      for (let j = i + 1; j <= i + 3 && j < words.length; j++) {
+        if (this.LIST_NOUN.test(words[j])) return n;
+      }
+    }
+    return null;
+  },
+
+  // --------------------------------------------------------------------------
+  // Output language, decided in code (first match wins):
+  //   1. outputLanguage setting ("de", "en", …) → always that language
+  //   2. "same as video" + caption track language known → that language
+  //   3. no transcript → the model judges it from title and description
+  // Asking the model to work the language out itself made some models answer
+  // English videos in Spanish.
+  // --------------------------------------------------------------------------
+  languageName(code) {
+    const base = String(code ?? "").split("-")[0].toLowerCase();
+    if (!base) return null;
+    try { return new Intl.DisplayNames(["en"], { type: "language" }).of(base) || base; }
+    catch { return base; }
+  },
+
+  languageRule(outputLanguage, transcriptLang) {
+    const fields = `"summary", "clickbait", each takeaway "point", and each sentiment "theme"`;
+    const fixed = this.languageName(outputLanguage);
+    if (fixed) {
+      return `Write all free-text values in ${fixed}: ${fields}. Use ${fixed} even when the video is in another language.`;
+    }
+    const spoken = this.languageName(transcriptLang);
+    if (spoken) {
+      return `The video is in ${spoken} (the language of its caption track). Write all free-text values in ${spoken}: ${fields}.`;
+    }
+    return `Write all free-text values in the language spoken in the video: ${fields}. ` +
+      `Judge the language from the title and description.`;
+  },
+
+  formatSeconds(sec) {
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    const ss = String(s).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+  },
+
+  // --------------------------------------------------------------------------
   // Assembles the section prompts + video data into the final user prompt.
   // Selects the appropriate summary prompt based on transcript availability.
   // transcriptLang is the caption track's language code (e.g. "de"), if known.
+  // opts.maxTranscriptChars overrides transcriptMaxChars (null = no limit).
+  // opts.outputLanguage: language code to always write in; empty = same as video.
   // --------------------------------------------------------------------------
-  buildPrompt(video, comments, transcript = null, transcriptLang = null) {
-    const languageHint = transcript && transcriptLang
-      ? `The transcript's caption track has language code "${transcriptLang}".`
-      : "";
+  buildPrompt(video, comments, transcript = null, transcriptLang = null, opts = {}) {
+    const maxChars = "maxTranscriptChars" in opts ? opts.maxTranscriptChars : this.transcriptMaxChars;
+    transcript = this.capTranscript(transcript, maxChars, video.duration).text;
+    const languageRule = this.languageRule(opts.outputLanguage, transcript ? transcriptLang : null);
+    const listN = this.listCount(video.title);
+    const listRule = listN
+      ? this.sections.list_exact.replaceAll("{{listN}}", String(listN))
+      : this.sections.list_general;
     const fill = (tpl) => tpl
+      .replaceAll("{{listRule}}", listRule)
+      .replaceAll("{{languageRule}}", languageRule)
       .replaceAll("{{title}}", video.title ?? "")
       .replaceAll("{{channel}}", video.channel ?? "")
       .replaceAll("{{duration}}", video.duration ?? "")
       .replaceAll("{{uploadDate}}", video.uploadDate ?? "")
       .replaceAll("{{description}}", video.description ?? "")
-      .replaceAll("{{languageHint}}\n", languageHint ? `${languageHint}\n` : "");
+      ;
 
     const summaryPrompt = transcript
       ? this.sections.summary_transcript

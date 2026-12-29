@@ -1,0 +1,136 @@
+{
+ "question": "Which would you rather read?",
+ "judgeModel": "claude-opus-5-5",
+ "judge": {
+  "comparisons": 282,
+  "models": {
+   "gemini-2.5-flash": {
+    "win": 24,
+    "loss": 117,
+    "same": 0,
+    "score": 0.1702127659574468
+   },
+   "claude-haiku-5.5-or-low": {
+    "win": 67,
+    "loss": 73,
+    "same": 1,
+    "score": 0.4787234042553192
+   },
+   "mistral-5-flash": {
+    "win": 72,
+    "loss": 67,
+    "same": 2,
+    "score": 0.5177304964539007
+   },
+   "claude-sonnet-5.5-cli": {
+    "win": 117,
+    "loss": 23,
+    "same": 1,
+    "score": 0.8333333333333334
+   }
+  },
+  "pairs": {
+   "gemini-2.5-flash vs claude-haiku-5.5-or-low": {
+    "first": 12,
+    "second": 35,
+    "same": 0
+   },
+   "gemini-2.5-flash vs mistral-5-flash": {
+    "first": 11,
+    "second": 36,
+    "same": 0
+   },
+   "gemini-2.5-flash vs claude-sonnet-5.5-cli": {
+    "first": 1,
+    "second": 46,
+    "same": 0
+   },
+   "claude-haiku-5.5-or-low vs mistral-5-flash": {
+    "first": 23,
+    "second": 23,
+    "same": 1
+   },
+   "claude-haiku-5.5-or-low vs claude-sonnet-5.5-cli": {
+    "first": 9,
+    "second": 38,
+    "same": 0
+   },
+   "mistral-5-flash vs claude-sonnet-5.5-cli": {
+    "first": 13,
+    "second": 33,
+    "same": 1
+   }
+  }
+ },
+ "judgeBias": {
+  "pickedLeft": 0.5071428571428571,
+  "pickedLonger": 0.6086956521739131
+ },
+ "human": {
+  "comparisons": 24,
+  "models": {
+   "gemini-2.5-flash": {
+    "win": 7,
+    "loss": 3,
+    "same": 2,
+    "score": 0.6666666666666666
+   },
+   "claude-haiku-5.5-or-low": {
+    "win": 6,
+    "loss": 4,
+    "same": 2,
+    "score": 0.5833333333333334
+   },
+   "mistral-5-flash": {
+    "win": 3,
+    "loss": 6,
+    "same": 3,
+    "score": 0.375
+   },
+   "claude-sonnet-5.5-cli": {
+    "win": 3,
+    "loss": 6,
+    "same": 3,
+    "score": 0.375
+   }
+  },
+  "pairs": {
+   "gemini-2.5-flash vs claude-haiku-5.5-or-low": {
+    "first": 1,
+    "second": 3,
+    "same": 0
+   },
+   "gemini-2.5-flash vs mistral-5-flash": {
+    "first": 3,
+    "second": 0,
+    "same": 1
+   },
+   "gemini-2.5-flash vs claude-sonnet-5.5-cli": {
+    "first": 3,
+    "second": 0,
+    "same": 1
+   },
+   "claude-haiku-5.5-or-low vs mistral-5-flash": {
+    "first": 1,
+    "second": 2,
+    "same": 1
+   },
+   "claude-haiku-5.5-or-low vs claude-sonnet-5.5-cli": {
+    "first": 2,
+    "second": 1,
+    "same": 1
+   },
+   "mistral-5-flash vs claude-sonnet-5.5-cli": {
+    "first": 1,
+    "second": 2,
+    "same": 1
+   }
+  }
+ },
+ "agreement": {
+  "comparisons": 24,
+  "exact": 8,
+  "bothDecided": 18,
+  "sameWinner": 8
+ }
+}

@@ -1,0 +1,125 @@
+{
+  "note": "Model IDs checked 2026-12-18 against the OpenRouter /models and /endpoints lists; Gemini IDs to be confirmed against the Gemini API models list once a key is set. priceKey points into prices.json. openrouterProvider pins one upstream (allow_fallbacks=false). Third-party OpenRouter models run with reasoning off, or at minimal effort where the endpoint requires it (Mistral 5 Flash, GLM 5.3 Flash): with it on (their default) several spend the whole 2,500-token output limit thinking and return cut or empty JSON. Qwen and GLM are pinned to CoreWeave and Hyperbolic because the account's zero-data-retention guardrail excludes the Alibaba and Z.AI endpoints.",
+  "models": {
+    "claude-haiku-4.5-cli": {
+      "label": "Claude Haiku 4.5 (claude -p)",
+      "provider": "claude-cli",
+      "model": "claude-haiku-4-5",
+      "priceKey": "claude-haiku-4-5",
+      "concurrency": 2
+    },
+    "claude-haiku-5.5-cli": {
+      "label": "Claude Haiku 5.5 (claude -p)",
+      "provider": "claude-cli",
+      "model": "claude-haiku-5-5",
+      "priceKey": "claude-haiku-5-5",
+      "concurrency": 2
+    },
+    "claude-sonnet-5.5-cli": {
+      "label": "Claude Sonnet 5.5 (claude -p)",
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5-5",
+      "priceKey": "claude-sonnet-5-5",
+      "concurrency": 2
+    },
+    "claude-haiku-5.5-or": {
+      "label": "Claude Haiku 5.5 (OpenRouter, default thinking)",
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5",
+      "openrouterProvider": "anthropic",
+      "priceKey": "claude-haiku-5-5"
+    },
+    "claude-haiku-5.5-or-low": {
+      "label": "Claude Haiku 5.5 (OpenRouter, thinking effort low)",
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5",
+      "openrouterProvider": "anthropic",
+      "priceKey": "claude-haiku-5-5",
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "claude-haiku-5.5-or-off": {
+      "label": "Claude Haiku 5.5 (OpenRouter, thinking off)",
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5",
+      "openrouterProvider": "anthropic",
+      "priceKey": "claude-haiku-5-5",
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "gemini-2.5-flash": {
+      "label": "Gemini 2.5 Flash",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "priceKey": "gemini-2.5-flash"
+    },
+    "gemini-3.1-flash-lite": {
+      "label": "Gemini 3.1 Flash-Lite",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "priceKey": "gemini-3.1-flash-lite"
+    },
+    "gemini-3.5-flash-lite": {
+      "label": "Gemini 3.5 Flash-Lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "priceKey": "gemini-3.5-flash-lite"
+    },
+    "gemini-3.8-flash": {
+      "label": "Gemini 3.8 Flash (direct, free tier: 20 requests/day)",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "priceKey": "gemini-3.8-flash"
+    },
+    "gemini-3.8-flash-or": {
+      "label": "Gemini 3.8 Flash (OpenRouter, Google AI Studio)",
+      "provider": "openrouter",
+      "model": "google/gemini-3.8-flash",
+      "openrouterProvider": "google-ai-studio",
+      "priceKey": "openrouter"
+    },
+    "deepseek-v4.1-flash": {
+      "label": "DeepSeek V4.1 Flash",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "openrouterProvider": "deepinfra",
+      "priceKey": "openrouter",
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "qwen4-35b-a3b": {
+      "label": "Qwen4 35B-A3B",
+      "provider": "openrouter",
+      "model": "qwen/qwen4-35b-a3b",
+      "openrouterProvider": "coreweave",
+      "priceKey": "openrouter",
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "mistral-5-flash": {
+      "label": "Mistral 5 Flash",
+      "provider": "openrouter",
+      "model": "mistralai/mistral-5-flash",
+      "openrouterProvider": "mistral",
+      "priceKey": "openrouter",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "temperature": null
+    },
+    "glm-5.3-flash": {
+      "label": "GLM 5.3 Flash",
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3-flash",
+      "openrouterProvider": "hyperbolic",
+      "priceKey": "openrouter",
+      "reasoning": {
+        "effort": "minimal"
+      }
+    }
+  }
+}

@@ -53,6 +53,24 @@
 
     <div id="ai-test-result" class="form-test-result" hidden></div>
 
+    <!-- Summary language -->
+    <fieldset class="provider-config">
+      <legend class="provider-config-label">Summaries</legend>
+      <label class="form-select-label" for="output-language">Summary language</label>
+      <select id="output-language" class="form-select">
+        <option value="">Same as the video</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+      </select>
+      <p class="form-hint">"Same as the video" uses the language of the transcript. Changing this re-runs analyses as you open them.</p>
+    </fieldset>
+
     <!-- Transcript harvester -->
     <fieldset class="provider-config harvester-config">
       <legend class="provider-config-label">Transcript harvester</legend>

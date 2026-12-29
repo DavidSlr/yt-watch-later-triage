@@ -1,0 +1,223 @@
+{
+ "note": "Frozen eval set. IDs only; snapshot.js fetches inputs locally (not committed). Picked 2026-12-18 from anonymous YouTube search (discover.js) to cover list videos, click-bait titles, tutorials, talks/docs, news/reviews, long form and non-English.",
+ "videos": [
+  {
+   "videoId": "Dst8gup22nw",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "Wb8HbFJ812g",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "niWpfRyvs2U",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "ocNfkVA28mg",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "xS7Ca6A-yBg",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "5oBE7FlcehU",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "lyyDwepnnZk",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "gd7BXuUQ91w",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "sHtP4YmqyjY",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "TVRCcMlvR10",
+   "bucket": "list_en"
+  },
+  {
+   "videoId": "XkIJUwKXsdI",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "ofTDSvd9G78",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "-rsKacoLnSI",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "30I8lJHzwM4",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "lUtidD8Go1E",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "xdSPBpJzSPE",
+   "bucket": "list_de"
+  },
+  {
+   "videoId": "fyjTB61-OUc",
+   "bucket": "list_other"
+  },
+  {
+   "videoId": "B763p0xK7PM",
+   "bucket": "list_other"
+  },
+  {
+   "videoId": "ohNRDC6LAsk",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "lejocaP_DN8",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "GozL1sf4IsQ",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "4xFaYS-k8r8",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "oTV4R6JIZtI",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "J-sMqnzHwI0",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "lX2V8p-hByE",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "Wcv0600V5q4",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "JNuORofHhrk",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "NfyFlmF6tzY",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "8yKBMtnrGDg",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "HHdoEyKCDvo",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "QWm_gX4Xrso",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "4bQ_MwQfGd0",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "YkBX8KyBAcs",
+   "bucket": "clickbait"
+  },
+  {
+   "videoId": "f1wnYdLEpgI",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "nHcfoHOW4uA",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "dvbLrwD2SpA",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "6zaq-9Z4poE",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "h6faatE8b9Q",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "-tbSCMbJA6o",
+   "bucket": "tutorial"
+  },
+  {
+   "videoId": "arj7oStGLkU",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "FWTNMzK9vG4",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "a5Q4ekl226s",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "SXWDW62h_QY",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "oX7OduG1YmI",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "uzkD5SeuwzM",
+   "bucket": "talk_doc"
+  },
+  {
+   "videoId": "Fj0JEGTDBns",
+   "bucket": "news_review"
+  },
+  {
+   "videoId": "LyK-ll3p9DY",
+   "bucket": "news_review"
+  },
+  {
+   "videoId": "UAnP9i4D-Hs",
+   "bucket": "news_review"
+  },
+  {
+   "videoId": "cCjSe9jsjEI",
+   "bucket": "long_form"
+  },
+  {
+   "videoId": "Kbk9BiPhm7o",
+   "bucket": "long_form"
+  },
+  {
+   "videoId": "k6WNXMLTB5o",
+   "bucket": "long_form"
+  },
+  {
+   "videoId": "vWySIREExjo",
+   "bucket": "other_lang"
+  },
+  {
+   "videoId": "rxnd8QHbX70",
+   "bucket": "other_lang"
+  }
+ ],
+ "noTranscriptVariants": [
+  "lyyDwepnnZk",
+  "ohNRDC6LAsk",
+  "XkIJUwKXsdI",
+  "arj7oStGLkU"
+ ]
+}

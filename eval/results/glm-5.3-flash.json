@@ -1,0 +1,3334 @@
+{
+ "summary": {
+  "modelKey": "glm-5.3-flash",
+  "repeatOf": null,
+  "label": "GLM 5.3 Flash",
+  "provider": "openrouter",
+  "model": "z-ai/glm-5.3-flash",
+  "cases": 57,
+  "transportFailures": 0,
+  "retriedCases": 0,
+  "firstTrySuccessRate": 1,
+  "promptVersions": [
+   {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   }
+  ],
+  "checks": {
+   "jsonFirstTry": 1,
+   "neededFenceStrip": 0,
+   "parseOk": 1,
+   "schemaOk": 0.9122807017543859,
+   "listExact": 0.8421052631578947,
+   "listWithin10pct": 0.9473684210526315,
+   "tsInRange": 1,
+   "tsPresent": 0.9811320754716981,
+   "tsMonotonic": 0.9622641509433962,
+   "tsOnMarkerShare": 0.9707013701707097,
+   "tsRelevantShare": 0.6426624737945495,
+   "quotesVerbatim": 0.9821428571428571,
+   "quoteVerbatimShare": 0.9955357142857143,
+   "quotesNotFabricated": 1,
+   "quoteFabricatedShare": 0,
+   "tsReadAsMSS": 0.002990229110512129,
+   "tsBeyondSentShare": 0,
+   "sentimentSumOk": 1,
+   "languageOk": 1,
+   "clickbaitAgrees": 0.8461538461538461
+  },
+  "hardChecks": [
+   "parseOk",
+   "schemaOk",
+   "listExact",
+   "tsInRange",
+   "quotesNotFabricated",
+   "sentimentSumOk",
+   "languageOk"
+  ],
+  "hardPassRate": 0.8596491228070176,
+  "latencyMs": {
+   "mean": 7492.701754385965,
+   "p50": 6504,
+   "p90": 10854
+  },
+  "tokens": {
+   "inputMean": 5945.19298245614,
+   "outputMean": 789.8245614035088,
+   "reasoningMean": 34.175438596491226
+  },
+  "costPer100Videos": 0.05507928947368423,
+  "costPerGoodAnalysis": 0.0006407182653061226,
+  "costSource": "OpenRouter reported cost",
+  "violations": [
+   [
+    "tags_as_string",
+    55
+   ],
+   [
+    "theme_tone_enum",
+    4
+   ],
+   [
+    "list_count_mismatch",
+    3
+   ],
+   [
+    "themes_count",
+    2
+   ],
+   [
+    "ts_missing",
+    1
+   ],
+   [
+    "quote_edited",
+    1
+   ],
+   [
+    "takeaways_without_transcript",
+    1
+   ]
+  ]
+ },
+ "cases": [
+  {
+   "caseId": "-rsKacoLnSI",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4329,
+   "inputTokens": 2662,
+   "outputTokens": 481,
+   "reasoningTokens": 0,
+   "costUsd": 0.00027432,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "themes_count"
+    ],
+    "counts": {
+     "takeaways": 6,
+     "listExpected": 6,
+     "themes": 1,
+     "quotes": 1
+    }
+   }
+  },
+  {
+   "caseId": "-tbSCMbJA6o",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6434,
+   "inputTokens": 9575,
+   "outputTokens": 710,
+   "reasoningTokens": 0,
+   "costUsd": 0.00076483125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.42857142857142855,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "30I8lJHzwM4",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6735,
+   "inputTokens": 5432,
+   "outputTokens": 772,
+   "reasoningTokens": 0,
+   "costUsd": 0.0005142,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.5714285714285714,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": 7,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "4bQ_MwQfGd0",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7444,
+   "inputTokens": 4778,
+   "outputTokens": 678,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004520625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.25,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 4,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "4xFaYS-k8r8",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7432,
+   "inputTokens": 6411,
+   "outputTokens": 767,
+   "reasoningTokens": 0,
+   "costUsd": 0.00057552375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.75,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 8,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "5oBE7FlcehU",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6214,
+   "inputTokens": 4905,
+   "outputTokens": 589,
+   "reasoningTokens": 0,
+   "costUsd": 0.00044080125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.875,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 8,
+     "listExpected": 8,
+     "themes": 3,
+     "quotes": 3
+    }
+   }
+  },
+  {
+   "caseId": "6zaq-9Z4poE",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7650,
+   "inputTokens": 6820,
+   "outputTokens": 769,
+   "reasoningTokens": 0,
+   "costUsd": 0.0006020325,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.5,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 8,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "8yKBMtnrGDg",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 8043,
+   "inputTokens": 6705,
+   "outputTokens": 771,
+   "reasoningTokens": 0,
+   "costUsd": 0.00059513625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.4,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "B763p0xK7PM",
+   "bucket": "list_other",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4972,
+   "inputTokens": 3918,
+   "outputTokens": 525,
+   "reasoningTokens": 0,
+   "costUsd": 0.00036396,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": false,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "fr",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "theme_tone_enum"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": 5,
+     "themes": 2,
+     "quotes": 2
+    }
+   }
+  },
+  {
+   "caseId": "Dst8gup22nw",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6504,
+   "inputTokens": 4303,
+   "outputTokens": 644,
+   "reasoningTokens": 0,
+   "costUsd": 0.00041438625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.2,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": 5,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "FWTNMzK9vG4",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7195,
+   "inputTokens": 3590,
+   "outputTokens": 603,
+   "reasoningTokens": 0,
+   "costUsd": 0.000360015,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": null,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "Fj0JEGTDBns",
+   "bucket": "news_review",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": true,
+   "latencyMs": 7862,
+   "inputTokens": 17518,
+   "outputTokens": 622,
+   "reasoningTokens": 0,
+   "costUsd": 0.0012520575,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": false,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.2,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "GozL1sf4IsQ",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5347,
+   "inputTokens": 1625,
+   "outputTokens": 477,
+   "reasoningTokens": 0,
+   "costUsd": 0.00020734125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": null,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 4,
+     "listExpected": null,
+     "themes": 3,
+     "quotes": 3
+    }
+   }
+  },
+  {
+   "caseId": "HHdoEyKCDvo",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 8077,
+   "inputTokens": 10628,
+   "outputTokens": 902,
+   "reasoningTokens": 0,
+   "costUsd": 0.00087372,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.4,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "J-sMqnzHwI0",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6262,
+   "inputTokens": 3781,
+   "outputTokens": 640,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038023875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": false,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.4,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "JNuORofHhrk",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5818,
+   "inputTokens": 5047,
+   "outputTokens": 680,
+   "reasoningTokens": 0,
+   "costUsd": 0.00046964625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.2,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "Kbk9BiPhm7o",
+   "bucket": "long_form",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": true,
+   "latencyMs": 7144,
+   "inputTokens": 14542,
+   "outputTokens": 603,
+   "reasoningTokens": 0,
+   "costUsd": 0.001058205,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "LyK-ll3p9DY",
+   "bucket": "news_review",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7261,
+   "inputTokens": 9214,
+   "outputTokens": 705,
+   "reasoningTokens": 0,
+   "costUsd": 0.00074073,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": false,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.2857142857142857,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": null,
+    "violations": [
+     "tags_as_string",
+     "theme_tone_enum"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "NfyFlmF6tzY",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6982,
+   "inputTokens": 4530,
+   "outputTokens": 592,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004175475,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": false,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "theme_tone_enum"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 3,
+     "quotes": 3
+    }
+   }
+  },
+  {
+   "caseId": "QWm_gX4Xrso",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6109,
+   "inputTokens": 5173,
+   "outputTokens": 616,
+   "reasoningTokens": 0,
+   "costUsd": 0.00046375875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": false,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "ts_missing"
+    ],
+    "counts": {
+     "takeaways": 4,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "SXWDW62h_QY",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5745,
+   "inputTokens": 8153,
+   "outputTokens": 580,
+   "reasoningTokens": 0,
+   "costUsd": 0.00064590375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "TVRCcMlvR10",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 14720,
+   "inputTokens": 9396,
+   "outputTokens": 1745,
+   "reasoningTokens": 187,
+   "costUsd": 0.0009785325,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": false,
+    "listWithin10pct": false,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.7777777777777778,
+    "quotesVerbatim": false,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 0.75,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "edited",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "list_count_mismatch",
+     "quote_edited"
+    ],
+    "counts": {
+     "takeaways": 27,
+     "listExpected": 24,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "UAnP9i4D-Hs",
+   "bucket": "news_review",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5043,
+   "inputTokens": 4628,
+   "outputTokens": 619,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004296675,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.625,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 8,
+     "listExpected": null,
+     "themes": 3,
+     "quotes": 3
+    }
+   }
+  },
+  {
+   "caseId": "Wb8HbFJ812g",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6490,
+   "inputTokens": 2827,
+   "outputTokens": 571,
+   "reasoningTokens": 0,
+   "costUsd": 0.00030441375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "themes_count"
+    ],
+    "counts": {
+     "takeaways": 10,
+     "listExpected": 10,
+     "themes": 1,
+     "quotes": 1
+    }
+   }
+  },
+  {
+   "caseId": "Wcv0600V5q4",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7269,
+   "inputTokens": 7834,
+   "outputTokens": 705,
+   "reasoningTokens": 0,
+   "costUsd": 0.000652755,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.3333333333333333,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 6,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 3
+    }
+   }
+  },
+  {
+   "caseId": "XkIJUwKXsdI",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5865,
+   "inputTokens": 6156,
+   "outputTokens": 637,
+   "reasoningTokens": 0,
+   "costUsd": 0.0005309925,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.8,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.4,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": 5,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "XkIJUwKXsdI__notx",
+   "bucket": "no_transcript",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 3905,
+   "inputTokens": 2566,
+   "outputTokens": 370,
+   "reasoningTokens": 34,
+   "costUsd": 0.0002440575,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsInRange": null,
+    "tsPresent": null,
+    "tsMonotonic": null,
+    "tsOnMarkerShare": null,
+    "tsRelevantShare": null,
+    "tsReadAsMSSShare": null,
+    "tsBeyondSentShare": null,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": null,
+     "listExpected": 5,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "YkBX8KyBAcs",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6840,
+   "inputTokens": 3682,
+   "outputTokens": 755,
+   "reasoningTokens": 0,
+   "costUsd": 0.00039894,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.4,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "a5Q4ekl226s",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6522,
+   "inputTokens": 13114,
+   "outputTokens": 758,
+   "reasoningTokens": 0,
+   "costUsd": 0.0010008825,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "arj7oStGLkU",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5816,
+   "inputTokens": 5130,
+   "outputTokens": 607,
+   "reasoningTokens": 0,
+   "costUsd": 0.00045906,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "arj7oStGLkU__notx",
+   "bucket": "no_transcript",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 3857,
+   "inputTokens": 1861,
+   "outputTokens": 432,
+   "reasoningTokens": 0,
+   "costUsd": 0.00021259875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": false,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsInRange": null,
+    "tsPresent": null,
+    "tsMonotonic": null,
+    "tsOnMarkerShare": null,
+    "tsRelevantShare": null,
+    "tsReadAsMSSShare": null,
+    "tsBeyondSentShare": null,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "takeaways_without_transcript",
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 3,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "cCjSe9jsjEI",
+   "bucket": "long_form",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": true,
+   "latencyMs": 6164,
+   "inputTokens": 14894,
+   "outputTokens": 587,
+   "reasoningTokens": 0,
+   "costUsd": 0.001077165,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "dvbLrwD2SpA",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5336,
+   "inputTokens": 4324,
+   "outputTokens": 502,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038484,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "f1wnYdLEpgI",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4309,
+   "inputTokens": 3875,
+   "outputTokens": 501,
+   "reasoningTokens": 0,
+   "costUsd": 0.00035599875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 4,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "fyjTB61-OUc",
+   "bucket": "list_other",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7512,
+   "inputTokens": 6884,
+   "outputTokens": 795,
+   "reasoningTokens": 0,
+   "costUsd": 0.0006117675,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.7142857142857143,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "fr",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": 7,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "gd7BXuUQ91w",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 15511,
+   "inputTokens": 5402,
+   "outputTokens": 2214,
+   "reasoningTokens": 0,
+   "costUsd": 0.0008259225,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": false,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.828125,
+    "tsReadAsMSSShare": 0.015625,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.75,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string",
+     "list_count_mismatch"
+    ],
+    "counts": {
+     "takeaways": 64,
+     "listExpected": 60,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "h6faatE8b9Q",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5653,
+   "inputTokens": 2650,
+   "outputTokens": 536,
+   "reasoningTokens": 0,
+   "costUsd": 0.0002855175,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "k6WNXMLTB5o",
+   "bucket": "long_form",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 30095,
+   "inputTokens": 14746,
+   "outputTokens": 3578,
+   "reasoningTokens": 734,
+   "costUsd": 0.0017182725,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.9666666666666667,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.7833333333333333,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 60,
+     "listExpected": 60,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "lUtidD8Go1E",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 10854,
+   "inputTokens": 4988,
+   "outputTokens": 1293,
+   "reasoningTokens": 0,
+   "costUsd": 0.0005992125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 20,
+     "listExpected": 20,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "lX2V8p-hByE",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7910,
+   "inputTokens": 4148,
+   "outputTokens": 740,
+   "reasoningTokens": 0,
+   "costUsd": 0.000425385,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.5,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 6,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "lejocaP_DN8",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6629,
+   "inputTokens": 4333,
+   "outputTokens": 660,
+   "reasoningTokens": 0,
+   "costUsd": 0.00041977875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.7142857142857143,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "lyyDwepnnZk",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 8792,
+   "inputTokens": 6251,
+   "outputTokens": 859,
+   "reasoningTokens": 0,
+   "costUsd": 0.00058533375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.2857142857142857,
+    "tsReadAsMSSShare": 0.14285714285714285,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.9285714285714286,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 14,
+     "listExpected": 14,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "lyyDwepnnZk__notx",
+   "bucket": "no_transcript",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4168,
+   "inputTokens": 2508,
+   "outputTokens": 327,
+   "reasoningTokens": 14,
+   "costUsd": 0.0002310075,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsInRange": null,
+    "tsPresent": null,
+    "tsMonotonic": null,
+    "tsOnMarkerShare": null,
+    "tsRelevantShare": null,
+    "tsReadAsMSSShare": null,
+    "tsBeyondSentShare": null,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": null,
+     "listExpected": 14,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "nHcfoHOW4uA",
+   "bucket": "tutorial",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5136,
+   "inputTokens": 2169,
+   "outputTokens": 449,
+   "reasoningTokens": 0,
+   "costUsd": 0.00023593125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": false,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6666666666666666,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string",
+     "theme_tone_enum"
+    ],
+    "counts": {
+     "takeaways": 3,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "niWpfRyvs2U",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 7117,
+   "inputTokens": 4072,
+   "outputTokens": 757,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004242375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 7,
+     "listExpected": 7,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "oTV4R6JIZtI",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 8036,
+   "inputTokens": 8840,
+   "outputTokens": 728,
+   "reasoningTokens": 0,
+   "costUsd": 0.00072189,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "oX7OduG1YmI",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6131,
+   "inputTokens": 12463,
+   "outputTokens": 683,
+   "reasoningTokens": 0,
+   "costUsd": 0.00094306875,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.3333333333333333,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": null,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 6,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "ocNfkVA28mg",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 8518,
+   "inputTokens": 4626,
+   "outputTokens": 812,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004715175,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 10,
+     "listExpected": 10,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "ofTDSvd9G78",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 12768,
+   "inputTokens": 4148,
+   "outputTokens": 1037,
+   "reasoningTokens": 0,
+   "costUsd": 0.0004899825,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.9,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 10,
+     "listExpected": 10,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "ohNRDC6LAsk",
+   "bucket": "clickbait",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4949,
+   "inputTokens": 3784,
+   "outputTokens": 585,
+   "reasoningTokens": 0,
+   "costUsd": 0.0003684675,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.75,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 4,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "ohNRDC6LAsk__notx",
+   "bucket": "no_transcript",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 3650,
+   "inputTokens": 1873,
+   "outputTokens": 305,
+   "reasoningTokens": 0,
+   "costUsd": 0.00018574125,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsInRange": null,
+    "tsPresent": null,
+    "tsMonotonic": null,
+    "tsOnMarkerShare": null,
+    "tsRelevantShare": null,
+    "tsReadAsMSSShare": null,
+    "tsBeyondSentShare": null,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": null,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "rxnd8QHbX70",
+   "bucket": "other_lang",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4212,
+   "inputTokens": 1991,
+   "outputTokens": 424,
+   "reasoningTokens": 0,
+   "costUsd": 0.00021914625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 1,
+    "quotesVerbatim": null,
+    "quotesNotFabricated": null,
+    "quoteVerbatimShare": null,
+    "quoteFabricatedShare": null,
+    "sentimentSumOk": null,
+    "outputLanguage": "es",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": null,
+     "quotes": 0
+    }
+   }
+  },
+  {
+   "caseId": "sHtP4YmqyjY",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5494,
+   "inputTokens": 3954,
+   "outputTokens": 556,
+   "reasoningTokens": 0,
+   "costUsd": 0.0003729975,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 0.6666666666666666,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6666666666666666,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": false,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 3,
+     "listExpected": 3,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "uzkD5SeuwzM",
+   "bucket": "talk_doc",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 6649,
+   "inputTokens": 4391,
+   "outputTokens": 672,
+   "reasoningTokens": 0,
+   "costUsd": 0.00042608625,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": true,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "vWySIREExjo",
+   "bucket": "other_lang",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 5402,
+   "inputTokens": 4173,
+   "outputTokens": 574,
+   "reasoningTokens": 0,
+   "costUsd": 0.00039087375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": null,
+    "listWithin10pct": null,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "es",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": null,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "xS7Ca6A-yBg",
+   "bucket": "list_en",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 4223,
+   "inputTokens": 3632,
+   "outputTokens": 555,
+   "reasoningTokens": 0,
+   "costUsd": 0.0003522525,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": true,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.6,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "en",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": true,
+    "violations": [
+     "tags_as_string"
+    ],
+    "counts": {
+     "takeaways": 5,
+     "listExpected": 5,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  },
+  {
+   "caseId": "xdSPBpJzSPE",
+   "bucket": "list_de",
+   "transportError": null,
+   "attempts": 1,
+   "firstTrySuccess": true,
+   "transcriptCut": false,
+   "latencyMs": 25980,
+   "inputTokens": 7253,
+   "outputTokens": 3366,
+   "reasoningTokens": 979,
+   "costUsd": 0.00119448375,
+   "servedBy": "Hyperbolic",
+   "promptVersion": {
+    "prompts": "7242ef2e6bbf",
+    "ai": "47dd3e002c87"
+   },
+   "checks": {
+    "jsonFirstTry": true,
+    "parseOk": true,
+    "neededFenceStrip": false,
+    "schemaOk": true,
+    "listExact": false,
+    "listWithin10pct": true,
+    "tsPresent": true,
+    "tsInRange": true,
+    "tsMonotonic": true,
+    "tsOnMarkerShare": 1,
+    "tsReadAsMSSShare": 0,
+    "tsBeyondSentShare": 0,
+    "tsRelevantShare": 0.8571428571428571,
+    "quotesVerbatim": true,
+    "quotesNotFabricated": true,
+    "quoteVerbatimShare": 1,
+    "quoteFabricatedShare": 0,
+    "quoteKinds": [
+     "verbatim",
+     "verbatim",
+     "verbatim",
+     "verbatim"
+    ],
+    "sentimentSumOk": true,
+    "outputLanguage": "de",
+    "languageOk": true,
+    "clickbaitGiven": false,
+    "clickbaitAgrees": null,
+    "violations": [
+     "tags_as_string",
+     "list_count_mismatch"
+    ],
+    "counts": {
+     "takeaways": 49,
+     "listExpected": 48,
+     "themes": 4,
+     "quotes": 4
+    }
+   }
+  }
+ ]
+}

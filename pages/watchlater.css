@@ -291,7 +291,8 @@ h1 {
 .ai-status:empty { display: none; margin: 0; }
 .ai-status.error { color: var(--color-critical); }
 
-.ai-refresh {
+.ai-refresh,
+.ai-full-transcript {
   background: none;
   border: none;
   color: var(--color-info);
@@ -299,7 +300,8 @@ h1 {
   font-size: var(--font-size-sm);
   padding: 0;
 }
-.ai-refresh:hover { text-decoration: underline; }
+.ai-refresh:hover,
+.ai-full-transcript:hover { text-decoration: underline; }
 
 /* Summary text */
 .summary-p {
@@ -449,6 +451,29 @@ h1 {
   padding: 0 4px;
 }
 .provider-config wla-form-field { margin-top: var(--space-2); }
+
+/* Native select, styled like wla-form-field's input */
+.form-select-label {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+.form-select {
+  width: 100%;
+  padding: 7px var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+}
+.form-select:focus-visible {
+  outline: 2px solid var(--color-info);
+  outline-offset: 0;
+}
 
 .form-hint {
   font-size: var(--font-size-sm);

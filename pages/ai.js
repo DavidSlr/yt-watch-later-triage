@@ -4,13 +4,20 @@
 // ============================================================================
 
 const WLA_AI = {
+  // Output token limit for providers that require one (Claude). Thinking counts
+  // toward it, and newer models think by default: at 2,500 about half of
+  // Claude Haiku 5.5's answers were cut off mid-JSON. Only tokens actually
+  // generated are billed, so a high limit costs nothing extra.
+  MAX_OUTPUT_TOKENS: 8000,
+
 
   DEFAULTS: {
     gemini: { model: "gemini-2.5-flash" },
     claude: { model: "claude-haiku-4-5" },
   },
 
-  // Returns flat { provider, apiKey, model } for the active provider.
+  // Returns flat { provider, apiKey, model, outputLanguage } for the active provider.
+  // outputLanguage: language code to always write in, "" = same as the video.
   // Handles both the new per-provider format and the legacy flat format.
   async getSettings() {
     const { aiSettings } = await browser.storage.local.get("aiSettings");
@@ -26,7 +33,7 @@ const WLA_AI = {
       apiKey = aiSettings?.apiKey ?? "";
       model  = aiSettings?.model  ?? "";
     }
-    return { provider, apiKey, model };
+    return { provider, apiKey, model, outputLanguage: aiSettings?.outputLanguage ?? "" };
   },
 
   // Returns all per-provider settings for the modal.
@@ -63,12 +70,14 @@ const WLA_AI = {
   // --------------------------------------------------------------------------
   // Main entry: analyze a video. Returns the parsed JSON analysis object.
   // --------------------------------------------------------------------------
-  async analyze(video, comments, transcript = null, transcriptLang = null) {
+  // opts.maxTranscriptChars is passed to buildPrompt (null = full transcript).
+  async analyze(video, comments, transcript = null, transcriptLang = null, opts = {}) {
     const settings = await this.getSettings();
     if (!settings.apiKey) throw new Error("NO_API_KEY");
 
     const model = settings.model || this.DEFAULTS[settings.provider]?.model;
-    const prompt = WLA_PROMPTS.buildPrompt(video, comments, transcript, transcriptLang);
+    const prompt = WLA_PROMPTS.buildPrompt(video, comments, transcript, transcriptLang,
+      { outputLanguage: settings.outputLanguage, ...opts });
 
     const raw = settings.provider === "claude"
       ? await this.callClaude(settings.apiKey, model, prompt)
@@ -129,7 +138,7 @@ const WLA_AI = {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 2500,
+        max_tokens: this.MAX_OUTPUT_TOKENS,
         system: WLA_PROMPTS.system,
         messages: [{ role: "user", content: prompt }],
       }),
@@ -170,12 +179,12 @@ const WLA_AI = {
             .map(t => ({
               label: t.label === "worth watching" ? "worth watching" : "simple",
               point: String(t.point),
-              ts: typeof t.ts === "number" ? Math.round(t.ts) : null,
+              ts: this.parseTimestamp(t.ts),
             }))
         : null,
       tags: {
-        context: Array.isArray(data.tags?.context) ? data.tags.context : [],
-        type: Array.isArray(data.tags?.type) ? data.tags.type : [],
+        context: this.toTagList(data.tags?.context),
+        type: this.toTagList(data.tags?.type),
       },
       sentiment: data.sentiment && typeof data.sentiment === "object"
         ? {
@@ -194,6 +203,24 @@ const WLA_AI = {
           }
         : null,
     };
+  },
+
+  // Tags are asked for as lists, but "pick exactly one" makes some models write
+  // a plain string ("quick watch"): accept both.
+  toTagList(v) {
+    if (typeof v === "string") return v.trim() ? [v.trim()] : [];
+    return Array.isArray(v) ? v.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()) : [];
+  },
+
+  // Takeaway "ts" → seconds. The prompt asks for the transcript marker as
+  // written ("12:34", "75:02"; "1:15:02" also accepted) so the model never does
+  // the arithmetic itself. A plain number is taken as seconds (older prompt).
+  parseTimestamp(ts) {
+    if (typeof ts === "number") return Number.isFinite(ts) && ts >= 0 ? Math.round(ts) : null;
+    if (typeof ts !== "string") return null;
+    const m = ts.trim().match(/^\[?(?:(\d+):)?(\d+):(\d{2})\]?$/);
+    if (!m) return null;
+    return (Number(m[1] ?? 0) * 60 + Number(m[2])) * 60 + Number(m[3]);
   },
 
   extractApiError(body) {

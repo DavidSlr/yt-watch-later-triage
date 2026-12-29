@@ -114,7 +114,9 @@ function snippetsToString(snippets) {
     }
     lines.push(text);
   }
-  return lines.join(" ").replace(/\s+/g, " ").trim().slice(0, 10000);
+  // Full transcript: the extension decides how much of it goes to the model
+  // (see WLA_PROMPTS.capTranscript), so nothing is thrown away here.
+  return lines.join(" ").replace(/\s+/g, " ").trim();
 }
 
 export function getDiagnostics() {
